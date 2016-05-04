@@ -4,20 +4,20 @@ ACE currently stands for Auto-Conscious ELF. It is my own application of the com
 
 I have been studying HTM and Hawkins' theory since 2012, and the two purposes of ACE are to test my own understanding of the theory and to apply it in a way that I find interesting. ACE is composed of three main components: an implementation of HTM generically called _libhtm_ (I don't want my HTM implementation to be bound to any specific application), a Qt4-based user interface called _libqthtm_, and an input codec. The codec is the novel part of ACE that differentiates it from other HTM applications. I will cover the codec in much more detail later, but briefly I will say that the goal of an Auto-Conscious ELF agent is to take a Linux ELF executable and automatically build a cortical model of its function API and sensory patterns through system calls on file descriptors.
 
-## libhtm
+### libhtm
 
-### Data Structures and HTM Design
+#### Data Structures and HTM Design
 
-### Algorithms and Theory of Operation
+#### Algorithms and Theory of Operation
 
-## libqthtm
+### libqthtm
 
-### Data Structures and HTM Design
+#### Data Structures and HTM Design
 
-### Algorithms and Theory of Operation
+#### Algorithms and Theory of Operation
 
-## input codec
+### input codec
 
-### Data Structures and HTM Design
+#### Data Structures and HTM Design
 
-### Algorithms and Theory of Operation
+#### Algorithms and Theory of Operation

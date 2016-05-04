@@ -12,12 +12,12 @@ I have been studying HTM and Hawkins' theory since 2012, and the two purposes of
 
 ### libqthtm
 
-#### Data Structures and HTM Design
+#### Data Structures and Qt Design
 
 #### Algorithms and Theory of Operation
 
 ### input codec
 
-#### Data Structures and HTM Design
+#### Data Structures and Codec Design
 
 #### Algorithms and Theory of Operation

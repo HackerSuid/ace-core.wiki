@@ -6,6 +6,18 @@ I have been studying HTM and Hawkins' theory since 2012, and the two purposes of
 
 ## libhtm
 
+### Data Structures and HTM Design
+
+### Algorithms and Theory of Operation
+
 ## libqthtm
 
+### Data Structures and HTM Design
+
+### Algorithms and Theory of Operation
+
 ## input codec
+
+### Data Structures and HTM Design
+
+### Algorithms and Theory of Operation

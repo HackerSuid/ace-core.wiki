@@ -6,7 +6,7 @@ I have been studying HTM and Hawkins' theory since 2012, and the two purposes of
 
 ### libhtm
 
-libhtm is a shared library for Linux (or platform that supports ELF object files) that exposes an API for building HTM applications. With this library, HTMs can theoretically be constructed and configured for any application. It takes a variety of parameters from an XML configuration file using the rapidxml XML parser.
+libhtm is a shared library for Linux (or any platform that supports ELF object files) that exposes an API for building HTM applications. With this library, HTMs can theoretically be constructed and configured for any application. It takes a variety of parameters from an XML configuration file using the rapidxml XML parser.
 
 #### Data Structures and HTM Design
 

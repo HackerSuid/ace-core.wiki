@@ -10,10 +10,6 @@ I have been studying HTM and Hawkins' theory since 2012, and the two purposes of
 
 #### Algorithms and Theory of Operation
 
-ptrace system call
-
-libelf library
-
 ### libqthtm
 
 #### Data Structures and Qt Design
@@ -25,3 +21,7 @@ libelf library
 #### Data Structures and Codec Design
 
 #### Algorithms and Theory of Operation
+
+ptrace system call
+
+libelf library

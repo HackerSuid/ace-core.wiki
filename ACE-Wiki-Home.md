@@ -19,6 +19,8 @@ The data structures used by libhtm correspond with the components of HTM theory:
     htmsublayer.cpp
     synapse.cpp
 
+htm.cpp represents the HTM as a whole, and it is built out of sublayer objects. Sublayer operate on columns, which operate on cells, and so on.
+
 #### Algorithms and Theory of Operation
 
 ### libqthtm

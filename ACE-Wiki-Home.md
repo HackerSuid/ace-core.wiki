@@ -43,8 +43,8 @@ Motor commands for ACE are the encoded representations of function calls that ch
 
 Modular C++ codec interface
 
-_libhtm_ master codec registry
-ElfCodec sensory codec subclassing registry
+- _libhtm_ master codec registry
+- ElfCodec sensory codec subclassing registry
 
 #### Algorithms and Theory of Operation
 

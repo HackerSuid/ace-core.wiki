@@ -43,8 +43,8 @@ Motor commands for ACE are the encoded representations of function calls that ch
 
 Modular C++ codec interface
 
-- _libhtm_ master codec registry
-- ElfCodec sensory codec subclassing registry
+- _libhtm_ master codec registry, the HTM's direct interface to the external world (codec_base.h)
+- ElfCodec sensory codec subclassing registry, a set of real-time, dynamic interfaces that mediate the signals going to the master codec
 
 #### Algorithms and Theory of Operation
 

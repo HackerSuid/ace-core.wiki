@@ -31,9 +31,12 @@ At this point, the HTM is ready to start learning sequences of patterns. PushNex
 
 ##### Initialization of HTM components
 
-Spatial spoiler
+1. HTM
+2. Sublayers
 
-Sequence memory
+##### Spatial spoiler
+
+##### Sequence memory
 
 ### libqthtm
 

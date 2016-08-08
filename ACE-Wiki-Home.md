@@ -32,7 +32,9 @@ At this point, the HTM is ready to start learning sequences of patterns. PushNex
 ##### Initialization of HTM components
 
 1. HTM
+
     The main HTM object.
+
 2. Sublayers
 3. Columns
 4. Cells

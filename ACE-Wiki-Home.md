@@ -29,6 +29,12 @@ At this point, the HTM is ready to start learning sequences of patterns. PushNex
 
 #### Algorithms and Theory of Operation
 
+Initialization of sublayer and columns
+
+Spatial spoiler
+
+Sequence memory
+
 ### libqthtm
 
 #### Data Structures and Qt Design

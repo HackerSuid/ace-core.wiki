@@ -41,7 +41,7 @@ The main HTM object.
 ###### Dendrite segments
 ###### Synapses
 
-##### Spatial spoiler
+##### Spatial pooler
 
 ##### Sequence memory
 

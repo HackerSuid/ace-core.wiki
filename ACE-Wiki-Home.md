@@ -36,10 +36,10 @@ At this point, the HTM is ready to start learning sequences of patterns. PushNex
 The main HTM object.
 
 ###### Sublayers
-3. Columns
-4. Cells
-5. Dendrite segments
-6. Synapses
+###### Columns
+###### Cells
+###### Dendrite segments
+###### Synapses
 
 ##### Spatial spoiler
 

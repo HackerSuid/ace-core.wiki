@@ -29,7 +29,7 @@ At this point, the HTM is ready to start learning sequences of patterns. PushNex
 
 #### Algorithms and Theory of Operation
 
-Initialization of HTM components
+##### Initialization of HTM components
 
 Spatial spoiler
 

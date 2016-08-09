@@ -86,7 +86,7 @@ The packaged ACE codec that derives the base Codec interface is located at src/c
 
     bool const ElfCodec::registered = Codec::Register<ElfCodec>();
 
-When codec.o is loaded into memory by the dynamic linker, this static variable is set to true when the static Register function is executed. __Instance__ will then point to an ElfCodec. Now, at run-time during libhtm initialization, the codec is instantiated with libhtm having no knowledge of the underlying subclass other than the base interface it inherited. From Htm::InitHtm() in src/libhtm/src/htm.cpp (Note: codec is declared in htm.h):
+When codec.o is loaded into memory by the dynamic linker, this static variable is set to true when the static Register function is executed. __Instance__ will then point to an ElfCodec. Now, at run-time during libhtm initialization, the codec is instantiated with libhtm having no knowledge of the underlying subclass other than the base interface it inherited by virtue of C++ polymorphism. From Htm::InitHtm() in src/libhtm/src/htm.cpp (Note: codec is declared in htm.h):
 
     Codec *codec;
     ...

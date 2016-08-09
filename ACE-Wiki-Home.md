@@ -94,6 +94,8 @@ When codec.o is loaded into memory by the dynamic linker, this static variable i
     if (!(codec = Codec::Instantiate()))
         abort();
 
+There is one more very important design feature of the ACE ElfCodec. The sensory domain of ACE comes through reading data from a generic file descriptor (fd) and encoding that data into a binary representation. This encoding process is very different for different types of fds. The potential is huge. A few examples include any number of image files, csv files, plain ASCII text, even network sockets streaming in any number of different kinds of data. 
+
 Modular C++ codec interface
 
 - _libhtm_ master codec registry, the HTM's direct interface to the external world (codec_base.h)

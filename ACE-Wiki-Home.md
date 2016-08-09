@@ -8,7 +8,7 @@ ACE's design is deeply integrated into the machine architecture on which it exis
 
 ### libhtm
 
-libhtm is a shared library for Linux (or any platform that supports ELF object files) that exposes an API for building HTM applications. With this library, HTMs can theoretically be constructed and configured for any application. It takes a variety of parameters from an XML configuration file using the rapidxml XML parser.
+libhtm is a shared library for Linux (or any platform that supports ELF object files) that exposes an API for building HTM applications. With this library, HTMs can theoretically be constructed and configured for any application. It takes a variety of parameters from an XML configuration file using the rapidxml XML parser. libhtm is not dependent on the specifics of ACE applications, and the shared library does not provide sensory codecs or behavioral actuators to any application linking with it, just as the cerebral cortex does not provide an organism with sensory organs or motor systems. libhtm is an independent and distinct library that can be linked into any executable, but it provides the mediation of knowledge and learning to ACE.
 
 #### Data Structures and HTM Design
 

@@ -65,6 +65,8 @@ The cortical learning algorithms that ACE is based upon work by forming associat
 
 #### Data Structures and Codec Design
 
+When designing ACE's framework for building codecs, I intended for it to be a straightforward process to create new ones. In order to do this, there is a Codec abstract base class in libhtm that provides a generic interface with the HTM for new user-defined codecs to derive from. This is done by simply subclassing the base class, defining the required pure virtual functions, and registering with the base class's static registry functions at ACE load-time. This modular design of codecs makes both creating new codecs and understanding existing ones much easier.
+
 Modular C++ codec interface
 
 - _libhtm_ master codec registry, the HTM's direct interface to the external world (codec_base.h)

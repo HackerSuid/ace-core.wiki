@@ -82,7 +82,7 @@ In src/libhtm/src/codec_base.h, you can see the static registry functions:
 
 When a new codec is registered, __Instance__ will become a pointer to an object of the subclass to Codec. Thus, at run-time libhtm can simply call Codec::Instantiate() and receive a pointer to the correct Codec derived class. So, how does a user actually point the base Codec to their derivative? In ACE's highest-level GNU Makefile, you can see three variables that are required to be defined at build-time: HTMDIR, UIDIR, and CODECDIR. These variables exist due to how I initially planned to organize ACE's code. I originally intended to make libhtm, libqthtm, and the codec all be modular pieces of code in separate git repos. Then, you would inform the make system of their locations via these variables. This is still the case even though it's all packaged into one repo, but it is still theoretically possible to build the entire program from custom directory paths. I plan to make these variables all optional in the future when I move the project to use a true Autotools-based build system instead of my hand-crafted, high-maintenance Makefiles.
 
-The packaged ACE codec that derives the base Codec interface at src/codec/src/codec.h. It is called the ElfCodec. Build it by setting CODECDIR={ACE top-level}/src/codec/src. In src/codec/src/codec.cpp the codec is registered with libhtm at load-time:
+The packaged ACE codec that derives the base Codec interface is located at src/codec/src/codec.h. It is called the ElfCodec. Build it by setting CODECDIR={ACE top-level}/src/codec/src. In src/codec/src/codec.cpp the codec is registered with libhtm at load-time:
 
     bool const ElfCodec::registered = Codec::Register<ElfCodec>();
 

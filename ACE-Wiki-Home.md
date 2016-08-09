@@ -65,7 +65,7 @@ The cortical learning algorithms that ACE is based upon work by forming associat
 
 #### Data Structures and Codec Design
 
-When designing ACE's framework for building codecs, I intended for it to be a straightforward process to create new ones. In order to do this, there is a Codec abstract base class in libhtm that provides a generic interface with the HTM for new user-defined codecs to derive from. This is done by simply subclassing the base class, defining the required pure virtual functions, and registering with the base class's static registry functions at ACE load-time. This modular design of codecs makes both creating new codecs and understanding existing ones much easier.
+When designing ACE's framework for building codecs, I intended for it to be a straightforward process to create new ones. In order to do this, there is a Codec abstract base class in libhtm that provides a generic interface with the HTM for new user-defined codecs to derive from. This is done by simply subclassing the base class, defining the required pure virtual functions, and registering with the base class's static registry functions at ACE load-time. This modular design of codecs makes both creating new codecs and understanding existing ones much easier (for other programmers as well as the creator).
 
 In src/libhtm/src/codec_base.h, you can see the static registry functions:
 
@@ -79,6 +79,8 @@ In src/libhtm/src/codec_base.h, you can see the static registry functions:
     {
         return Instance;
     }
+
+When a new codec is registered, __Instance__ will become a pointer to an object of the subclass to Codec. Thus, at run-time libhtm can simply call Codec::Instantiate() and receive a pointer to the correct Codec derived class. So, how does a user actually point the base Codec to their derivative? In ACE's highest-level GNU Makefile, you can see three variables that are required to be defined at build-time: HTMDIR, UIDIR, and CODECDIR. These variables exist due to how I initially planned to organize ACE's code. I originally intended to make libhtm, libqthtm, and the codec all be modular pieces of code in separate git repos. Then, you would inform the make system of their locations via these variables. This is still the case even though it's all packaged into one repo, but it is still theoretically possible to build the entire program from custom directory paths. I plan to make these variables all optional in the future when I move the project to use a true Autotools-based build system instead of my hand-crafted, high-maintenance Makefiles.
 
 Modular C++ codec interface
 

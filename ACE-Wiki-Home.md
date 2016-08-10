@@ -96,8 +96,9 @@ When codec.o is loaded into memory by the dynamic linker, this static variable i
 
 There is one more very important design feature of the ACE ElfCodec. The sensory domain of ACE is mediated through reading data in from a generic file descriptor (fd) and encoding that data into a binary representation. The encoding technique is quite different for different types of files. The potential is huge. A few examples include any number of image files, csv files, plain ASCII text, even network sockets streaming in any number of different kinds of data. ACE is designed to take environmental sensory input from any and every source possible that informs itself of the effects from its motor behavior. This suggested a modular approach around ElfCodec's sensory input that allows one to easily add new ways for ACE to encode patterns from new types of files. These parts of ElfCodec are called subcodecs.
 
-To make the process of introducing new input subcodecs easier, I created a second, run-time registry (not load-time) into ElfCodec, a kind of dynamic subcodec registry.
+To make the process of introducing new input subcodecs easier, I created a sensory codec registry with a factory into ElfCodec, a kind of dynamic subcodec registry similar to the libhtm codec registry.
 
+From src/codec/src/codec.h:
     class SensoryCodecFactory
     {
     public:
@@ -126,7 +127,12 @@ To make the process of introducing new input subcodecs easier, I created a secon
         std::map<const char *, SensoryCodec *, strcmpr> CodecCtorMap;
     };
 
-After subcodecs are registered with ElfCodec, a factory method is used to obtain the appropriate subcodec given the type of file that was opened.
+Subcodecs are registered into the C++ associative map CodecCtorMap using the file extension for which the subcodec provides an encoding as the key and a pointer to an object of the subcodec as the mapped value of the key. This creates a lookup table (registry) of file types to the appropriate subcodec. The registration takes place inside ElfCodec's constructor. For example, the bitmap subcodec is registered with the following,
+
+From the ElfCodec constructor in src/codec/src/codec.cpp:
+    sensoryCodecFactory.Register((char *)".bmp", new BitmapCodec());
+
+After subcodecs are registered with ElfCodec, the Get() factory method is used during ElfCodec initialization to obtain the appropriate subcodec given the type of file that was opened based on the extension.
 
 Modular C++ codec interface
 

@@ -142,6 +142,14 @@ The SensoryCodec class defines an interface for all sensory subcodecs that ElfCo
 
 #### Algorithms and Theory of Operation
 
-ptrace system call
+##### Function API discovery
 
-libelf library
+libelf
+
+##### Motor command encoding
+
+motorCommandEncodings
+
+##### Controlling a program
+
+ptrace(2)

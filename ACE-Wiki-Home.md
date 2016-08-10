@@ -94,7 +94,9 @@ When codec.o is loaded into memory by the dynamic linker, this static variable i
     if (!(codec = Codec::Instantiate()))
         abort();
 
-There is one more very important design feature of the ACE ElfCodec. The sensory domain of ACE comes through reading data from a generic file descriptor (fd) and encoding that data into a binary representation. This encoding process is very different for different types of fds. The potential is huge. A few examples include any number of image files, csv files, plain ASCII text, even network sockets streaming in any number of different kinds of data. 
+There is one more very important design feature of the ACE ElfCodec. The sensory domain of ACE comes through reading data from a generic file descriptor (fd) and encoding that data into a binary representation. This encoding process is very different for different types of fds. The potential is huge. A few examples include any number of image files, csv files, plain ASCII text, even network sockets streaming in any number of different kinds of data. ACE is designed to take environmental sensory input from any and every source possible that informs itself of the effects from its motor behavior. This suggested a modular approach around ElfCodec's sensory input that allows one to easily add new ways for ACE to encode patterns from new types of files. These parts of ElfCodec are called subcodecs.
+
+To make the process of introducing new input subcodecs easier, I created a second load-time registry into ElfCodec, a kind of dynamic subcodec registry.
 
 Modular C++ codec interface
 

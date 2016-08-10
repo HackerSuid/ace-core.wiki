@@ -134,7 +134,9 @@ From the ElfCodec constructor in src/codec/src/codec.cpp:
 
     sensoryCodecFactory.Register((char *)".bmp", new BitmapCodec());
 
-After subcodecs are registered with ElfCodec, the Get() factory method is used during ElfCodec initialization to obtain the appropriate subcodec given the type of file that was opened based on the extension.
+After subcodecs are registered with ElfCodec, the Get() factory method is used during ElfCodec initialization to obtain the appropriate subcodec given the type of file that was opened based on the extension. The following code is an example of how the factory would be used for a bitmap file,
+
+    subcodec = sensoryCodecFactory.Get((const char *)".bmp");
 
 Modular C++ codec interface
 

@@ -146,7 +146,7 @@ There are primarily two algorithms underlying ElfCodec's capabilities. First, it
 
 ##### Function API discovery
 
-What does a function API look like in ELF?
+What does a function API look like in ELF?  
 How does ACE discover the API?
 
 libelf

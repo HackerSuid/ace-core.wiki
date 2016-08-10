@@ -140,11 +140,6 @@ After subcodecs are registered with ElfCodec, the Get() factory method is used d
 
 The SensoryCodec class defines an interface for all sensory subcodecs that ElfCodec can call from. This example implies a BitmapCodec class that subclasses SensoryCodec and implements the virtual functions.
 
-Modular C++ codec interface
-
-- _libhtm_ master codec registry, the HTM's direct interface to the external world (codec_base.h)
-- ElfCodec sensory codec subclassing registry, a set of real-time, dynamic interfaces that mediate the signals going to the master codec
-
 #### Algorithms and Theory of Operation
 
 ptrace system call

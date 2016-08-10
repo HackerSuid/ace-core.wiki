@@ -148,6 +148,8 @@ There are primarily two algorithms underlying ElfCodec's capabilities. First, it
 
 The technique employed by ACE's ElfCodec to discover the target executable's API requires a fairly advanced understanding of how function code is represented and interpreted in an ELF object file. I won't go over the details of what ELF is or what it looks like, so it is assumed the reader has already learned at least the basic layout of it before wanting to comprehend all of the ElfCodec code.
 
+ElfCodec uses libelf to perform operations on the ELF file. It begins parsing ELF headers of the target when libhtm initializes the codec object.
+
 What does a function API look like in ELF?  
 How does ACE discover the API?
 

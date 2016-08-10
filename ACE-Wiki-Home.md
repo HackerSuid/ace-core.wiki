@@ -142,7 +142,12 @@ The SensoryCodec class defines an interface for all sensory subcodecs that ElfCo
 
 #### Algorithms and Theory of Operation
 
+There are primarily two algorithms underlying ElfCodec's capabilities. First, it must perform some pre-processing of the ELF executable's object file to obtain necessary information about the function API. Second, ElfCodec must analyze and intercept certain machine code instructions during run-time to learn sequences of sensorimotor input patterns.
+
 ##### Function API discovery
+
+What does a function API look like in ELF?
+How does ACE discover the API?
 
 libelf
 
@@ -150,6 +155,6 @@ libelf
 
 motorCommandEncodings
 
-##### Controlling a program
+##### Interception of function calls
 
 ptrace(2)

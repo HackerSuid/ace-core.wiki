@@ -99,6 +99,7 @@ There is one more very important design feature of the ACE ElfCodec. The sensory
 To make the process of introducing new input subcodecs easier, I created a sensory codec registry with a factory into ElfCodec, a kind of dynamic subcodec registry similar to the libhtm codec registry.
 
 From src/codec/src/codec.h:
+
     class SensoryCodecFactory
     {
     public:
@@ -130,6 +131,7 @@ From src/codec/src/codec.h:
 Subcodecs are registered into the C++ associative map CodecCtorMap using the file extension for which the subcodec provides an encoding as the key and a pointer to an object of the subcodec as the mapped value of the key. This creates a lookup table (registry) of file types to the appropriate subcodec. The registration takes place inside ElfCodec's constructor. For example, the bitmap subcodec is registered with the following,
 
 From the ElfCodec constructor in src/codec/src/codec.cpp:
+
     sensoryCodecFactory.Register((char *)".bmp", new BitmapCodec());
 
 After subcodecs are registered with ElfCodec, the Get() factory method is used during ElfCodec initialization to obtain the appropriate subcodec given the type of file that was opened based on the extension.

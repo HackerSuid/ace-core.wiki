@@ -155,6 +155,6 @@ libelf
 
 motorCommandEncodings
 
-##### Interception of function calls
+##### Interception of sensorimotor patterns
 
 ptrace(2)

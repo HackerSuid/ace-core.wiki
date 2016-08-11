@@ -176,7 +176,28 @@ Yes, motor commands are patterns just like sensory patterns. They ascend and des
 
 ##### Motor command encoding
 
-motorCommandEncodings
+When ElfCodec discovers a new motor function during the procedure described above, not only does it add the function address to the list of motor functions (ElfCodec calls them CPG functions, after the notion of a semi-autonomous central pattern generator), but it also creates a pattern encoding to represent it.
+
+From the ElfCodec::Init() function of src/codec/src/codec.cpp:
+
+    if (sym.st_shndx == cpg_ndx) {
+        cpgFunctions.push_back(sym.st_value);
+        AddNewMotorEncoding(sym.st_value);
+    }
+
+cpg_ndx is the index of the motor (cpg) ELF section. Functions defined in this section are automatically treated as motor functions. AddNewMotorEncoding() encodes the motor function and adds it to the list of patterns. This is not done for sensory functions because the sensory input patterns come in as data from fds, but for motor commands, the function call address itself also becomes the input pattern.
+
+ElfCodec maintains an associative map of motor commands called _motorCommandEncodings_:
+
+    std::map<unsigned int, SensoryRegion *> motorCommandEncodings;
+
+It maps a motor function address as an unsigned int to the motor pattern that represents it. Essentially, AddNewMotorEncoding() creates a new binary representation from the same class that sensory patterns are created from - a SensoryRegion. The pattern of a SensoryRegion is stored in the member variable `input`, which is a two-dimensional array of SensoryInput objects that can be in an active or inactive state.
+
+    SensoryInput ***motorInputs=(SensoryInput ***)malloc(
+        sizeof(SensoryInput **) * codecHeight
+    );
+
+`motorInputs` 
 
 ##### Interception of sensorimotor patterns
 

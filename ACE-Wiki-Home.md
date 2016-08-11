@@ -142,7 +142,7 @@ The SensoryCodec class defines an interface for all sensory subcodecs that ElfCo
 
 #### Algorithms and Theory of Operation
 
-There are primarily two algorithms underlying ElfCodec's capabilities. First, it must perform some pre-processing of the ELF executable's object file to obtain necessary information about the function API. Second, ElfCodec must analyze and intercept certain machine code instructions during run-time to learn sequences of sensorimotor input patterns.
+There are primarily two algorithms underlying ElfCodec's capabilities. First, it must perform some pre-processing of the ELF executable's object file to obtain necessary information about the function API. Second, ElfCodec must analyze and intercept certain machine code instructions during run-time to learn sequences of sensorimotor input patterns. Specifically, the codec intercepts sensorimotor function calls as they are executed by the cpu in order to learn the sequences.
 
 ##### Function API discovery
 
@@ -166,7 +166,13 @@ For example, to mark a function as a sensory function, one would add the followi
 
 The symbol for a_sensory_func() in the symtab will now identify itself with an index to the .sensory section, and its address is taken from the symbol table entry and stored in the list of sensory functions. The exact same technique is used to sort motor and sensorimotor functions into lists within ACE.
 
-How does ACE discover the API?
+The sensory, motor, and sensorimotor categories of functions differentiates the kind of code that they execute. Recall that sensory patterns arrive from open files. This means that sensory functions of the ELF executable must open and read from a file, and ACE will intercept this and direct the pattern into libhtm. Currently, ElfCodec requires the sensory functions to open a new fd with each call, but a future enhancement would allow reusing the fd and associate it with the previous open call.
+
+Motor functions do not have any special requirements to conform to. At the moment, ACE does not do anything with purely motor functions that lack any sensory context; they just pass through, though they are marked in the motor section. This is expected because the cortical learning algorithms need sensory input with or without motor commands to build its sequence memory like the neocortex does.
+
+In addition to sensory and motor functions are the more common sensorimotor functions. These are functions that call a motor function in a sensory context, which means it calls a sensory function afterward to observe the environmental alteration. ACE will see a call to both of these functions and send both patterns to libhtm in a sensorimotor pattern object.
+
+Yes, motor commands are patterns just like sensory patterns. They ascend and descend neural pathways in the same way sensory input does. Encoding sensory input patterns from image files is fairly well understood by the HTM community, so there's no mystery how it's probably done. Encoding function call motor commands has not been done before AFAIK.
 
 ##### Motor command encoding
 

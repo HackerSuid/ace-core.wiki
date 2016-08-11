@@ -154,6 +154,8 @@ There are some other functions required by ACE contained in the procedure linkag
 
 Those are the general techniques that ACE's ElfCodec employs to enumerate an ELF executable's API, though some of the deeper, more obscure steps were omitted. However, ACE does not actually care about every single function symbol a program contains within its ELF sections. The cortical learning algorithms that ACE implements are designed to learn sensorimotor patterns. This means that the only function calls that should be sought out of the executable are the ones that cause a change in the digital organism's state or environment. For ACE, this has been defined as functions that result in new data patterns in the fd sensory subcodecs. The question is: how can ACE differentiate between sensory or motor functions and other incidental ones?
 
+The solution I developed uses custom ELF sections to denote sensory, motor, and sensorimotor functions.
+
 How does ACE discover the API?
 
 ##### Motor command encoding

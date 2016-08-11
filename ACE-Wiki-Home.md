@@ -166,6 +166,20 @@ For example, to mark a function as a sensory function, one would add the followi
 
 The symbol for a_sensory_func() in the symtab will now identify itself with an index to the .sensory section, and its address is taken from the symbol table entry and stored in the list of sensory functions. The exact same technique is used to sort motor and sensorimotor functions into lists within ACE.
 
+    -bash-4.3# readelf -S ./some_executable
+    There are 39 section headers, starting at offset 0x42d4:
+    Section Headers:
+      [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+      ....
+      [13] .pure_sensory     PROGBITS        __080489b2__ 0009b2 000181 00  AX  0   0  1
+      ....
+    -bash-4.3# readelf -s ./some_executable
+    ....
+    Symbol table '.symtab' contains 98 entries:
+        Num:    Value  Size Type    Bind   Vis      Ndx Name
+            ....
+            84: __080489b2__   385 FUNC    GLOBAL DEFAULT   13 _Z15a_sensory_funcPcS_
+
 The sensory, motor, and sensorimotor categories of functions differentiates the kind of code that they execute. Recall that sensory patterns arrive from open files. This means that sensory functions of the ELF executable must open and read from a file, and ACE will intercept this and direct the pattern into libhtm. Currently, ElfCodec requires the sensory functions to open a new fd with each call, but a future enhancement would allow reusing the fd and associate it with the previous open call.
 
 Motor functions do not have any special requirements to conform to. At the moment, ACE does not do anything with purely motor functions that lack any sensory context; they just pass through, though they are marked in the motor section. This is expected because the cortical learning algorithms need sensory input with or without motor commands to build its sequence memory like the neocortex does.

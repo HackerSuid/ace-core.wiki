@@ -134,11 +134,11 @@ From the ElfCodec constructor in src/codec/src/codec.cpp:
 
     sensoryCodecFactory.Register((char *)".bmp", new BitmapCodec());
 
-After subcodecs are registered with ElfCodec, the Get() factory method is used during ElfCodec initialization to obtain the appropriate subcodec given the type of file that was opened based on the extension. The following code is an example of how the factory would be used for a bitmap file,
+After subcodecs are registered with ElfCodec, the `Get()` factory method is used during ElfCodec initialization to obtain the appropriate subcodec given the type of file that was opened based on the extension. The following code is an example of how the factory would be used for a bitmap file,
 
     SensoryCodec *subcodec = sensoryCodecFactory.Get((const char *)".bmp");
 
-The SensoryCodec class defines an interface for all sensory subcodecs that ElfCodec can call from. This example implies a BitmapCodec class that subclasses SensoryCodec and implements the virtual functions.
+The SensoryCodec class defines an interface for all sensory subcodecs that ElfCodec can call from. This example implies a `BitmapCodec` class that subclasses `SensoryCodec` and implements the virtual functions.
 
 #### Algorithms and Theory of Operation
 
@@ -164,7 +164,7 @@ For example, to mark a function as a sensory function, one would add the followi
         // Sense something
     }
 
-The symbol for a_sensory_func() in the symtab will now identify itself with an index to the .sensory section, and its address is taken from the symbol table entry and stored in the list of sensory functions. The exact same technique is used to sort motor and sensorimotor functions into lists within ACE.
+The symbol for `a_sensory_func()` in the symtab will now identify itself with an index to the .sensory section, and its address is taken from the symbol table entry and stored in the list of sensory functions. The exact same technique is used to sort motor and sensorimotor functions into lists within ACE.
 
 The sensory, motor, and sensorimotor categories of functions differentiates the kind of code that they execute. Recall that sensory patterns arrive from open files. This means that sensory functions of the ELF executable must open and read from a file, and ACE will intercept this and direct the pattern into libhtm. Currently, ElfCodec requires the sensory functions to open a new fd with each call, but a future enhancement would allow reusing the fd and associate it with the previous open call.
 
@@ -187,7 +187,7 @@ From the ElfCodec::Init() function of src/codec/src/codec.cpp:
 
 cpg_ndx is the index of the motor (cpg) ELF section. Functions defined in this section are automatically treated as motor functions. AddNewMotorEncoding() encodes the motor function and adds it to the list of patterns. This is not done for sensory functions because the sensory input patterns come in as data from fds, but for motor commands, the function call address itself also becomes the input pattern.
 
-ElfCodec maintains an associative map of motor commands called _motorCommandEncodings_:
+ElfCodec maintains an associative map of motor commands called `motorCommandEncodings`:
 
     std::map<unsigned int, SensoryRegion *> motorCommandEncodings;
 
@@ -197,7 +197,11 @@ It maps a motor function address as an unsigned int to the motor pattern that re
         sizeof(SensoryInput **) * codecHeight
     );
 
-`motorInputs` 
+The way `motorInputs` represents a motor pattern is very simplistic. It is somewhat inspired by NuPIC's discrete category encoder. The motor patterns for different functions are discrete and completely unrelated in nature in the way ACE knows about them. There are certainly some potential encoding parameters for functions that could cause them to be semantically similar in some ways, but it didn't appear to be a feasible exercise for ACE at this stage. If I could find a practical way to encode the actual machine code of entire functions, that would likely be incredibly useful. There are a few problems that need solved before that is possible.
+
+1. The machine code of different functions are not the same dimensionality, so there needs to be a way to start with varying numbers of bits in the original, raw pattern but always end up with a bit pattern having a fixed size dimensionality.
+
+2. This is possibly not so much a problem as much as something to consider along with the problem. The number of bits that compose a function is unlimited, and the sheer number of them in most functions is huge. For example, the simple sensory function in one of ACE's example programs is 384 bytes, or 3072 bits, in size. Its unclear how feasible it would be to scale a codec for this.
 
 ##### Interception of sensorimotor patterns
 

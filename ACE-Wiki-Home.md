@@ -154,7 +154,17 @@ There are some other functions required by ACE contained in the procedure linkag
 
 Those are the general techniques that ACE's ElfCodec employs to enumerate an ELF executable's API, though some of the deeper, more obscure steps were omitted. However, ACE does not actually care about every single function symbol a program contains within its ELF sections. The cortical learning algorithms that ACE implements are designed to learn sensorimotor patterns. This means that the only function calls that should be sought out of the executable are the ones that cause a change in the digital organism's state or environment. For ACE, this has been defined as functions that result in new data patterns in the fd sensory subcodecs. The question is: how can ACE differentiate between sensory or motor functions and other incidental ones?
 
-The solution I developed uses custom ELF sections to denote sensory, motor, and sensorimotor functions.
+The solution I developed uses custom ELF sections to denote sensory, motor, and sensorimotor functions. This requires special code to be compiled into the program. It also requires that the compiler supports the GNU compiler section attribute. Both requirements seem reasonable enough to me.
+
+For example, to mark a function as a sensory function, one would add the following attribute to its definition:
+
+    __attribute__((section (".sensory")))
+    int a_sensory_func()
+    {
+        // Sense something
+    }
+
+The symbol for a_sensory_func() in the symtab will now identify itself with an index to the .sensory section, and its address is taken from the symbol table entry and stored in the list of sensory functions. The exact same technique is used to sort motor and sensorimotor functions into lists within ACE.
 
 How does ACE discover the API?
 

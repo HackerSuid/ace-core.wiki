@@ -152,9 +152,9 @@ ElfCodec is built with libelf to perform operations on the ELF file. It begins p
 
 There are some other functions required by ACE contained in the procedure linkage table (.plt). The plt contains stub entries for each function that are actually code trampolines into the global offset table (.got.plt). The function symbols defined in .plt and .got.plt are dynamically linked functions from DSOs like glibc. These symbols are dynamic, thus they are referenced in the dynamic symbol table .dyn.sym instead of .symtab. Through some additional computations, the function address is resolved by using the function's .dyn.sym index to find its entry in the relocation table (.rel.plt) which is used to find the function's true code definition in .got.plt. The plt is then searched through to find this .got.plt address, which yields the effective address that is called during run-time by the program.
 
-How does ACE discover the API?
+Those are the general techniques that ACE's ElfCodec employs to enumerate an ELF executable's API, though some of the deeper, more obscure steps were omitted. However, ACE does not actually care about every single function symbol a program contains within its ELF sections. The cortical learning algorithms that ACE implements are designed to learn sensorimotor patterns. This means that the only function calls that should be sought out of the executable are the ones that cause a change in the digital organism's state or environment. For ACE, this has been defined as functions that result in new data patterns in the fd sensory subcodecs. The question is: how can ACE differentiate between sensory or motor functions and other incidental ones?
 
-libelf
+How does ACE discover the API?
 
 ##### Motor command encoding
 

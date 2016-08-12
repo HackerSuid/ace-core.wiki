@@ -203,7 +203,7 @@ There are two conditions that would obligate ElfCodec to encode motor patterns i
 
 1. The machine code of different functions are not the same dimensionality, so there needs to be a way to start with varying numbers of bits in the original, raw pattern but always end up with a bit pattern having a fixed size dimensionality.
 
-2. This is possibly not so much a problem as much as something to consider along with the problem. The number of bits that compose a function is unlimited, and the sheer number of them in most functions is huge. For example, the simple sensory function in one of ACE's example programs is 384 bytes, or 3072 bits, in size. Its unclear how feasible it would be to scale a codec for this.
+2. This is possibly not so much a problem as it is something to consider along with the problem. The number of bits that compose a function is unlimited, and the sheer number of them in most functions is huge. For example, the simple sensory function in one of ACE's example programs is 384 bytes, or 3072 bits, in size. Its unclear how feasible it would be to scale a codec for this.
 
 ##### Interception of sensorimotor patterns
 

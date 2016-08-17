@@ -207,6 +207,8 @@ Before covering the current motor encoding technique, let me briefly discuss tha
 
 While I am figuring out how to accomplish the above encoding method for functions, ElfCodec::AddNewMotorEncoding() uses a much simpler approach. The binary representation for a motor command is built with the same dimensions as an HtmSublayer. The number of bits in a motor pattern is the same as the number of columns in a sublayer (layerH & layerW). The number of active bits in a motor pattern is also the same as the number of columns with active cells in an SDR (layerLocalActive percent of layerW x layerH). The bits chosen to be active in a motor pattern are randomly selected. It is desired that these randomly selected bits are unique for each pattern so that they are completely distinct patterns, but as long as the number of bits greatly exceeds the number of patterns then it should be mathematically very likely even without verifying each bit's uniqueness among all of the existing patterns.
 
-##### Interception of sensorimotor patterns
+##### Interception of machine code & sensorimotor patterns
+
+A big question still remains: how does ACE actually **know** what the subcortical ELF is doing? How does it intercept function calls, file descriptor data, and anything else going in or out of it? This is where the magic really happens, and this one part is what actually gave me the idea to develop ACE.
 
 ptrace(2)

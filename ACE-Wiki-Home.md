@@ -211,4 +211,6 @@ While I am figuring out how to accomplish the above encoding method for function
 
 A big question still remains: how does ACE actually **know** what the subcortical ELF is doing? How does it intercept function calls, file descriptor data, and anything else going in or out of it? This is where the magic really happens, and this one part is what actually gave me the idea to develop ACE.
 
+Recall that at the beginning of the _algorithms_ subsection of the _Input codec_ section I said ACE's ElfCodec has two underlying algorithms. The first one has already been described involving pre-processing the ELF object file to discover the function API, particularly the sensorimotor API. The end result of this necessary first step is an associative map that links each function call address to the binary representation of the encoded motor command pattern. ACE then uses this information in the second ElfCodec algorithm.
+
 ptrace(2)

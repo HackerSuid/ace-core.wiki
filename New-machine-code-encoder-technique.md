@@ -1,0 +1,9 @@
+##### Advanced motor encoding technique
+
+There are two conditions that would obligate ElfCodec to encode motor patterns into true semantic SDRs: 1) if each and every function of the target executable altered or influenced ACE's sensory perception, then the custom ELF sections would be unnecessary since every function is sensorimotor, and 2) if an undefined number of functions were possible, allowing ACE to modify its own API by creating new functions while running live. These two conditions would make ACE become quite equivalent to biological intelligence. Each bit in a motor representation would provide meaning to the pattern, allowing the HTM to learn the meaning of functions and their composition. With a distributed model of function calls in cortical L5, and especially within a hierarchy of connected regions, the HTM will be able to generate novel motor behavior, executing new code on the machine. If I could find a practical way to encode the actual machine code of entire functions, then updating ElfCodec with this capability would be incredible.
+
+Even though compiled machine code already exists in binary form, there are a few problems that need solved.
+
+1. The machine code of different functions are not the same dimensionality, so there needs to be a way to start with varying numbers of bits in the original, raw pattern but always end up with a bit pattern having a fixed size dimensionality.
+
+2. This is possibly not so much a problem as it is something to consider along with the problem. The number of bits that compose a function is unlimited, and the sheer number of them in most functions is huge. For example, the simple sensory function in one of ACE's example programs is 384 bytes, or 3072 bits, in size. Its unclear how feasible it would be to scale a codec for this.

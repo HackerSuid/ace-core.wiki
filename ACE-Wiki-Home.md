@@ -174,7 +174,7 @@ Yes, motor commands are patterns just like sensory patterns. They ascend and des
 
 [Trivial (current) machine code encoder technique](https://github.com/HackerSuid/ACE/wiki/Trivial-(current)-machine-code-encoder-technique)
 
-[New machine code encoder technique](https://github.com/HackerSuid/ACE/wiki/New-machine-code-encoder-technique) 
+[Advanced (new) machine code encoder technique](https://github.com/HackerSuid/ACE/wiki/New-machine-code-encoder-technique) 
 
 ##### Interception of machine code & sensorimotor patterns
 

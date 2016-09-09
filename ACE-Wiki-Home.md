@@ -21,7 +21,7 @@ The data structures used by libhtm correspond with the components of HTM theory:
     htmsublayer.cpp
     synapse.cpp
 
-htm.cpp represents the HTM as a whole, and it is built out of sublayer objects. Sublayers operate on columns, which operate on cells, and so on.
+htm.cpp represents the HTM as a whole, and it is built out of sublayer objects. Sublayers operate on mini-columns, which operate on cells, and so on.
 
 To create an HTM using libhtm requires linking it to an executable. Then, an HTM object can be instantiated from the definition in htm.h. The constructor takes no arguments, but the HTM object must be initialized with InitHtm(), which loads an XML configuration file. During initialization, the codec is also loaded using load-time registration of a static subclass object
 
@@ -183,21 +183,25 @@ From the ElfCodec::Init() function of src/codec/src/codec.cpp:
         AddNewMotorEncoding(sym.st_value);
     }
 
-cpg_ndx is the index of the motor (cpg) ELF section. Functions defined in this section are automatically treated as motor functions. AddNewMotorEncoding() encodes the motor function and adds it to the list of patterns. This is not done for sensory functions because the sensory input patterns come in as data from fds, but for motor commands, the function call address itself also becomes the input pattern.
+cpg_ndx is the index of the motor (cpg) ELF section. Functions defined in this section are automatically treated as motor functions. AddNewMotorEncoding() encodes the motor function and adds it to the list of patterns. This is not done for sensory functions because the sensory input patterns come in as data from fds, but for motor commands, the function itself also becomes the input pattern.
 
 ElfCodec maintains an associative map of motor commands called `motorCommandEncodings`:
 
     std::map<unsigned int, SensoryRegion *> motorCommandEncodings;
 
-It maps a motor function address as an unsigned int to the motor pattern that represents it. Essentially, AddNewMotorEncoding() creates a new binary representation from the same class that sensory patterns are created from - a SensoryRegion. The pattern of a SensoryRegion is stored in the member variable `input`, which is a two-dimensional array of SensoryInput objects that can be in an active or inactive state.
+It maps a motor function address as an unsigned int to the motor pattern that represents it. Essentially, AddNewMotorEncoding() creates a new binary representation from the same class that sensory patterns are created from - a SensoryRegion (because, to the cortex, it's all just patterns). The pattern of a SensoryRegion is stored in the member variable `input`, which is a two-dimensional array of SensoryInput objects that can be in an active or inactive state.
 
     SensoryInput ***motorInputs=(SensoryInput ***)malloc(
         sizeof(SensoryInput **) * codecHeight
     );
 
-The way `motorInputs` represents a motor pattern is very simplistic. It is somewhat inspired by NuPIC's discrete category encoder. The motor patterns for different functions are discrete and completely unrelated in nature in the way ACE knows about them. Therefore, the encoded patterns that represent them are fixed from the start and not learned. The individual bits have no meaning like an SDR does. There are certainly some potential encoding parameters for functions that could cause them to be semantically similar in some ways, but it didn't appear to be a useful exercise for ACE at this stage. The sensorimotor functions ACE learns don't change over time like the sensory patterns do, only the sequences they form and the sensory contexts they cause.
+The way `motorInputs` currently represents a motor pattern is very simplistic, but I am working on a much more advanced encoding technique that I will describe at the end of this section. In the current implementation, the motor patterns for each function are discrete and completely unrelated in nature due to the way ACE knows about them. Therefore, the encoded patterns that represent them are pre-assigned, not learned. The individual bits have no meaning like an SDR does.
 
-Before covering the current motor encoding technique, let me briefly discuss that last point further. There are two conditions that would obligate ElfCodec to encode motor patterns into true semantic SDRSs: 1) if each and every function of the target executable altered or influenced ACE's sensory perception, then the custom ELF sections would be unnecessary since every function is sensorimotor, and 2) if an undefined number of functions were possible, allowing ACE to modify its own API by creating new functions while running live. These two conditions would make ACE become quite equivalent to biological intelligence. Each bit in a motor representation would provide meaning to the pattern, allowing the HTM to learn the meaning of functions and their composition. With a distributed model of function calls in cortical L5, and especially within a hierarchy of connected regions, the HTM will be able to generate novel motor behavior, executing new code on the machine. If I could find a practical way to encode the actual machine code of entire functions, then updating ElfCodec with this capability would be incredible.
+The binary representation for a motor command is built in the same dimensions as an HtmSublayer. The number of bits in a motor input pattern is the same as the number of mini-columns in a sublayer (layerH x layerW). The proportion of active bits in a motor pattern is also the same as the proportion of mini-columns with active cells in an SDR (layerLocalActive). The bits chosen to be active in a motor pattern are randomly selected. It is desired that these randomly selected bits are unique for each pattern so that they are completely distinct patterns, but as long as the number of bits greatly exceeds the number of patterns then it should be mathematically very likely even without verifying each bit's uniqueness among all of the existing patterns.
+
+In summary, each function is represented as a motor command input pattern by a pre-assigned, unique, sparse, binary representation.
+
+Before covering the current motor encoding technique, let me briefly discuss that last point further. There are two conditions that would obligate ElfCodec to encode motor patterns into true semantic SDRs: 1) if each and every function of the target executable altered or influenced ACE's sensory perception, then the custom ELF sections would be unnecessary since every function is sensorimotor, and 2) if an undefined number of functions were possible, allowing ACE to modify its own API by creating new functions while running live. These two conditions would make ACE become quite equivalent to biological intelligence. Each bit in a motor representation would provide meaning to the pattern, allowing the HTM to learn the meaning of functions and their composition. With a distributed model of function calls in cortical L5, and especially within a hierarchy of connected regions, the HTM will be able to generate novel motor behavior, executing new code on the machine. If I could find a practical way to encode the actual machine code of entire functions, then updating ElfCodec with this capability would be incredible.
 
 Even though compiled machine code already exists in binary form, there are a few problems that need solved.
 
@@ -205,7 +209,7 @@ Even though compiled machine code already exists in binary form, there are a few
 
 2. This is possibly not so much a problem as it is something to consider along with the problem. The number of bits that compose a function is unlimited, and the sheer number of them in most functions is huge. For example, the simple sensory function in one of ACE's example programs is 384 bytes, or 3072 bits, in size. Its unclear how feasible it would be to scale a codec for this.
 
-While I am figuring out how to accomplish the above encoding method for functions, ElfCodec::AddNewMotorEncoding() uses a much simpler approach. The binary representation for a motor command is built with the same dimensions as an HtmSublayer. The number of bits in a motor pattern is the same as the number of columns in a sublayer (layerH & layerW). The number of active bits in a motor pattern is also the same as the number of columns with active cells in an SDR (layerLocalActive percent of layerW x layerH). The bits chosen to be active in a motor pattern are randomly selected. It is desired that these randomly selected bits are unique for each pattern so that they are completely distinct patterns, but as long as the number of bits greatly exceeds the number of patterns then it should be mathematically very likely even without verifying each bit's uniqueness among all of the existing patterns.
+While I am figuring out how to accomplish the above encoding method for functions, ElfCodec::AddNewMotorEncoding() uses a much simpler approach. 
 
 ##### Interception of machine code & sensorimotor patterns
 

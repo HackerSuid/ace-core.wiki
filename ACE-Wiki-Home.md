@@ -14,7 +14,7 @@ For implementation details about libhtm, go to [HTM implementation: libhtm](http
 
 ### libqthtm
 
-
+For implementation details about libqthtm, go to [HTM Visualization: libqthtm](https://github.com/HackerSuid/ACE/wiki/HTM-Visualization:-libqthtm)
 
 ### Sensorimotor codec
 

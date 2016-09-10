@@ -14,9 +14,7 @@ For implementation details about libhtm, go to [HTM implementation: libhtm](http
 
 ### libqthtm
 
-#### Data Structures and Qt Design
 
-#### Algorithms and Theory of Operation
 
 ### Sensorimotor codec
 

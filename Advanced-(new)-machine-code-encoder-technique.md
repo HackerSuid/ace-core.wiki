@@ -4,9 +4,9 @@ The first implementation of the function encoder was very simplistic. It was onl
 
 With this new technique, functions are represented by SDRs that are derived from their machine code. There are two main reasons that would obligate ElfCodec to encode motor patterns into true semantic SDRs:
 
-1. if each and every function of the target executable altered or influenced ACE's sensory perception, then the custom ELF sections would be unnecessary since every function is sensorimotor.
+1. If each and every function of the target executable altered or influenced ACE's sensory perception, then the custom ELF sections would be unnecessary since every function is sensorimotor.
 
-2. if an undefined number of functions were possible, allowing ACE to modify its own API by creating new functions while running live.
+2. If an undefined number of functions were possible, allowing ACE to modify its own API by creating new functions while running live.
 
 These two conditions would make ACE become quite equivalent to biological intelligence. Each bit in a motor representation would provide meaning to the pattern, allowing the HTM to learn the meaning of functions and their composition. With a distributed model of function calls in cortical L5, and especially within a hierarchy of connected regions, the HTM will be able to generate novel motor behavior, executing new code on the machine. If I could find a practical way to encode the actual machine code of entire functions, then updating ElfCodec with this capability would be incredible.
 

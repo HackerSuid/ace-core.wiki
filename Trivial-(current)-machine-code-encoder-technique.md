@@ -1,5 +1,27 @@
 ##### Trivial (current) motor command encoding
 
+The question is: how can ACE differentiate between actual sensorimotor functions and other incidental ones?
+
+The solution I developed uses custom ELF sections to denote sensory, motor, and sensorimotor functions. This requires special code to be compiled into the program. It also requires that the compiler supports the GNU compiler section attribute. Both requirements seem reasonable enough to me.
+
+For example, to mark a function as a sensory function, one would add the following attribute to its definition:
+
+    __attribute__((section (".sensory")))
+    int a_sensory_func()
+    {
+        // Sense something
+    }
+
+The symbol for `a_sensory_func()` in the symtab will now identify itself with an index to the .sensory section, and its address is taken from the symbol table entry and stored in the list of sensory functions. The exact same technique is used to sort motor and sensorimotor functions into lists within ACE.
+
+So, what about a function makes it sensory, motor, or sensorimotor? These categories of functions differentiate the kind of code that they execute. Recall that sensory patterns arrive from open files. This means that sensory functions of the ELF executable must open and read from a file, and ACE will intercept this and direct the pattern into libhtm. Currently, ElfCodec requires the sensory functions to open a new fd with each call, but a future enhancement would allow reusing the fd and associate it with the previous open call.
+
+Motor functions do not have any special requirements to conform to. At the moment, ACE does not do anything with purely motor functions that lack any sensory context; they just pass through, though they are marked in the motor section. This is expected because the cortical learning algorithms need sensory input with or without motor commands to build its sequence memory like the neocortex does.
+
+In addition to sensory and motor functions are the more common sensorimotor functions. These are functions that call a motor function in a sensory context, which means it calls a sensory function afterward to observe the environmental alteration. ACE will see a call to both of these functions and send both patterns to libhtm in a sensorimotor pattern object.
+
+Yes, motor commands are patterns just like sensory patterns. They ascend and descend neural pathways in the same way sensory input does. Encoding sensory input patterns from image files is fairly well understood by the HTM community, so there's no mystery how it's probably done. Encoding function call motor commands has not been done before AFAIK.
+
 When ElfCodec discovers a new motor function during the procedure described above, not only does it add the function address to the list of motor functions (ElfCodec calls them CPG functions, after the notion of a semi-autonomous central pattern generator), but it also creates a pattern encoding to represent it.
 
 From the ElfCodec::Init() function of src/codec/src/codec.cpp:

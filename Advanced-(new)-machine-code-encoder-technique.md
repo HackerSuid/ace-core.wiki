@@ -16,11 +16,13 @@ If I could find a practical way to encode the actual machine code of entire func
 
 1. The machine code of different functions are not the same dimensionality, so there needs to be a way to start with varying numbers of bits in the original, raw pattern but always end up with a bit pattern having a fixed size dimensionality.
 
-2. This is possibly not so much a problem as it is something to consider along with the problem. The number of bits that compose a function is unlimited, and the sheer number of them in most functions is huge. For example, the simple sensory function in one of ACE's example programs is 384 bytes, or 3072 bits, in size. Its unclear how feasible it would be to scale a codec for this.
+2. The bits of the machine code have no inherent meaning.
+
+3. This is possibly not so much a problem as it is something to consider along with the problem. The number of bits that compose a function is unlimited, and the sheer number of them in most functions is huge. For example, the simple sensory function in one of ACE's example programs is 384 bytes, or 3072 bits, in size. Its unclear how feasible it would be to scale a codec for this.
 
 ##### The solution
 
-In order to solve the first problem, a dimensionality reduction technique is applied to the set of all function definitions.  The second problem does not appear as long as the dimensionality reduction algorithm can handle a potentially huge number of inputs. Once all of the functions can be encoded to a single, reduced dimension, then the resulting encoded pattern can be provided to the HTM.
+In order to solve the first problem, a dimensionality reduction technique is applied to the set of all function definitions.  The third problem does not appear as long as the dimensionality reduction algorithm can handle a potentially huge number of inputs. Once all of the functions can be encoded to a single, reduced dimension, then the resulting encoded pattern can be provided to the HTM.
 
 There are many dimensionality reduction techniques, but the one I have chosen to implement in ElfCodec is the unsupervised autoencoder. Autoencoders derive from the same connectionist, neural network models as multi-layer perceptrons (MLPs) do: an input node layer, at least one hidden node layer, and an output node layer. They exploit properties of MLPs in an attempt to learn an approximation of the identity function. Typically, the architecture of MLPs does not define the number of nodes in the input or output layers, and they learn a function that predicts a target value Y given an input X. In both of these respects, autoencoders differ from MLPs. Given an input X, autoencoders try to reconstruct X in the output layer, which means that the input and output layers contain the same number of nodes.
 

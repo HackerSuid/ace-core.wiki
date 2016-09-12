@@ -20,3 +20,4 @@ If I could find a practical way to encode the actual machine code of entire func
 
 ##### The solution
 
+In order to solve the first problem, a dimensionality reduction technique is applied to the set of all function definitions.  The second problem does not appear as long as the dimensionality reduction algorithm can handle a potentially huge number of inputs.

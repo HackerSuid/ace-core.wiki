@@ -22,7 +22,7 @@ In addition to sensory and motor functions are the more common sensorimotor func
 
 Yes, motor commands are patterns just like sensory patterns. They ascend and descend neural pathways in the same way sensory input does. Encoding sensory input patterns from image files is fairly well understood by the HTM community, so there's no mystery how it's probably done. Encoding function call motor commands has not been done before AFAIK. This is the trivial technique. The more interesting and sophisticated version is described [here](https://github.com/HackerSuid/ACE/wiki/Advanced-(new)-machine-code-encoder-technique).
 
-When ElfCodec discovers a new motor function during the procedure described above, not only does it add the function address to the list of motor functions (ElfCodec calls them CPG functions, after the notion of a semi-autonomous central pattern generator), but it also creates a pattern encoding to represent it.
+When ElfCodec discovers a new motor function during the function API discovery phase, not only does it add the function address to the list of motor functions (ElfCodec calls them CPG functions, after the notion of a semi-autonomous central pattern generator), but it also creates a pattern encoding to represent it.
 
 From the ElfCodec::Init() function of src/codec/src/codec.cpp:
 

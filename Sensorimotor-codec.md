@@ -89,28 +89,6 @@ There are some other functions required by ACE contained in the procedure linkag
 
 Those are the general techniques that ACE's ElfCodec employs to enumerate an ELF executable's API, though some of the deeper, more obscure steps were omitted. Theoretically, though, ACE does not actually care about every single function symbol a program contains within its ELF sections. The cortical learning algorithms that ACE implements are designed to learn sensorimotor patterns. This means that the only function calls that should be sought out of the executable are the ones that cause a change in the digital organism's state or environment. For ACE, this has been defined as functions that result in new data patterns in the fd sensory subcodecs. Although, technically, every function does cause internal changes within the program's running memory image in various ways: modifying the program stack, manipulating the data segment, changing an external object, etc. There was a theoretical limitation in the beginning of the ElfCodec that prevented me from developing a practical algorithm for automatically encoding all functions used by a program. So, the first implementation of ElfCodec uses a rather trivial strategy to encode user-specified functions, but later on I will explain how I eventually solved the problem of automatically encoding generic functions.
 
-The question is: how can ACE differentiate between actual sensorimotor functions and other incidental ones?
-
-The solution I developed uses custom ELF sections to denote sensory, motor, and sensorimotor functions. This requires special code to be compiled into the program. It also requires that the compiler supports the GNU compiler section attribute. Both requirements seem reasonable enough to me.
-
-For example, to mark a function as a sensory function, one would add the following attribute to its definition:
-
-    __attribute__((section (".sensory")))
-    int a_sensory_func()
-    {
-        // Sense something
-    }
-
-The symbol for `a_sensory_func()` in the symtab will now identify itself with an index to the .sensory section, and its address is taken from the symbol table entry and stored in the list of sensory functions. The exact same technique is used to sort motor and sensorimotor functions into lists within ACE.
-
-So, what about a function makes it sensory, motor, or sensorimotor? These categories of functions differentiate the kind of code that they execute. Recall that sensory patterns arrive from open files. This means that sensory functions of the ELF executable must open and read from a file, and ACE will intercept this and direct the pattern into libhtm. Currently, ElfCodec requires the sensory functions to open a new fd with each call, but a future enhancement would allow reusing the fd and associate it with the previous open call.
-
-Motor functions do not have any special requirements to conform to. At the moment, ACE does not do anything with purely motor functions that lack any sensory context; they just pass through, though they are marked in the motor section. This is expected because the cortical learning algorithms need sensory input with or without motor commands to build its sequence memory like the neocortex does.
-
-In addition to sensory and motor functions are the more common sensorimotor functions. These are functions that call a motor function in a sensory context, which means it calls a sensory function afterward to observe the environmental alteration. ACE will see a call to both of these functions and send both patterns to libhtm in a sensorimotor pattern object.
-
-Yes, motor commands are patterns just like sensory patterns. They ascend and descend neural pathways in the same way sensory input does. Encoding sensory input patterns from image files is fairly well understood by the HTM community, so there's no mystery how it's probably done. Encoding function call motor commands has not been done before AFAIK.
-
 [Trivial (current) machine code encoder technique](https://github.com/HackerSuid/ACE/wiki/Trivial-(current)-machine-code-encoder-technique)
 
 [Advanced (new) machine code encoder technique](https://github.com/HackerSuid/ACE/wiki/New-machine-code-encoder-technique) 

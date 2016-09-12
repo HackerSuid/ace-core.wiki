@@ -4,7 +4,7 @@ The first implementation of the function encoder was very simplistic. It was onl
 
 With this new technique, functions are represented by SDRs that are derived from their machine code. There are two main reasons that would obligate ElfCodec to encode motor patterns into true semantic SDRs:
 
-1. If each and every function of the target executable altered or influenced ACE's sensory perception, then the custom ELF sections would be unnecessary since every function is sensorimotor.
+1. If each and every function of the target executable altered or influenced ACE's sensory perception, then the custom ELF sections would be unnecessary since every function is sensorimotor (the old technique would still work here, but it's still not ideal).
 
 2. If an undefined number of functions were possible, allowing ACE to modify its own API by creating new functions while running live.
 

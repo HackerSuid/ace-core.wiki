@@ -1,4 +1,6 @@
-##### Advanced motor encoding technique
+#### Advanced motor encoding technique
+
+##### Overview
 
 The first implementation of the function encoder was very simplistic. It was only meant to add basic motor context into the existing L2/3 sequence memory algorithm as a way to somewhat model and test a form of L4 sensorimotor inference, so simply creating a fixed representation for each function was sufficient. However, in order to prepare for a true model of L4, and eventually L6 and L5, a more sophisticated and robust technique needs to be developed for encoding functions, or even generic blocks of machine code.
 

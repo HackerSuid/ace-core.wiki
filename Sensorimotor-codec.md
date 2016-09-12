@@ -89,7 +89,7 @@ There are some other functions required by ACE contained in the procedure linkag
 
 Those are the general techniques that ACE's ElfCodec employs to enumerate an ELF executable's API, though some of the deeper, more obscure steps were omitted. Theoretically, though, ACE does not actually care about every single function symbol a program contains within its ELF sections. The cortical learning algorithms that ACE implements are designed to learn sensorimotor patterns. This means that the only function calls that should be sought out of the executable are the ones that cause a change in the digital organism's state or environment. For ACE, this has been defined as functions that result in new data patterns in the fd sensory subcodecs. Although, technically, every function does cause internal changes within the program's running memory image in various ways: modifying the program stack, manipulating the data segment, changing an external object, etc. There was a theoretical limitation in the beginning of the ElfCodec that prevented me from developing a practical algorithm for automatically encoding all functions used by a program. So, the first implementation of ElfCodec uses a rather trivial strategy to encode user-specified functions, but later on I will explain how I eventually solved the problem of automatically encoding generic functions.
 
-[Trivial (current) machine code encoder technique](https://github.com/HackerSuid/ACE/wiki/Trivial-(current)-machine-code-encoder-technique)
+[Trivial (current) function encoder technique](https://github.com/HackerSuid/ACE/wiki/Trivial-(current)-machine-code-encoder-technique)
 
 [Advanced (new) machine code encoder technique](https://github.com/HackerSuid/ACE/wiki/New-machine-code-encoder-technique) 
 

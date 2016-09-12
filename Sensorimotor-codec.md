@@ -91,7 +91,7 @@ Those are the general techniques that ACE's ElfCodec employs to enumerate an ELF
 
 [Trivial (current) function encoder technique](https://github.com/HackerSuid/ACE/wiki/Trivial-(current)-function-encoder-technique)
 
-[Advanced (new) machine code encoder technique](https://github.com/HackerSuid/ACE/wiki/New-machine-code-encoder-technique) 
+[Advanced (new) machine code encoder technique](https://github.com/HackerSuid/ACE/wiki/Advanced-(new)-machine-code-encoder-technique) 
 
 ##### Interception of machine code & sensorimotor patterns
 

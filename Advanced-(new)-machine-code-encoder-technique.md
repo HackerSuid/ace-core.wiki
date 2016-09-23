@@ -4,7 +4,7 @@
 
 The first implementation of the function encoder was very simplistic. It was only meant to add basic motor context into the existing L2/3 sequence memory algorithm as a way to somewhat model and test a form of L4 sensorimotor inference, so simply creating a fixed representation for each function was sufficient. However, HTM and the cortex both exploit semantically similar structure within patterns, and function code definitely contains structured patterns similar to vision and touch. So in order to prepare for a true model of L4, and eventually L6 and L5, a more sophisticated and robust technique needs to be developed for encoding functions.
 
-Program functions certainly possess various semantic meanings that are derived from the characteristics and properties given to them by a programmer. Programmers normally think about functions from the perspective of high-level language syntax, or possibly even at the level of the ABI. However, crafting a method for extracting all of the possible semantic features from any arbitrary function is an intractable problem.
+Program functions certainly possess various semantic meanings that are derived from the characteristics and properties given to them by a programmer. Programmers normally think about functions from the perspective of high-level source code language syntax, or possibly even at the level of the ABI. However, crafting a method for extracting all of the possible semantic features from any arbitrary function is an intractable problem.
 
 With this new technique, functions are represented by SDRs that are derived from their machine code. There are two main reasons that would obligate ElfCodec to encode motor patterns into true semantic SDRs:
 

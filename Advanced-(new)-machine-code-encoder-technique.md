@@ -6,7 +6,7 @@ The first implementation of the function encoder was very simplistic. It was onl
 
 Program functions certainly possess various semantic meanings that are derived from the characteristics and properties given to them by a programmer. Programmers normally think about functions from the perspective of high-level source code language syntax, or possibly even at the level of the ABI. However, crafting a method for extracting all of the possible semantic features from any arbitrary function is a very difficult problem, but one for which machine learning techniques are designed (if the problem can be appropriately framed).
 
-With this new technique, functions are represented by SDRs that are derived from their machine code. There are two main reasons that would obligate ElfCodec to encode motor patterns into true semantic SDRs:
+The goal of this new technique is to represent functions as sparse distributed representations (SDRs) that are derived from their raw, binary machine code. There are two main reasons that would obligate ElfCodec to encode motor patterns into true semantic SDRs:
 
 1. If each and every function of the target executable altered or influenced ACE's sensory perception, then the custom ELF sections would be unnecessary since every function is sensorimotor (the old technique would still work here, but it's still not ideal).
 

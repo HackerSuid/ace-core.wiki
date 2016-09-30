@@ -14,7 +14,7 @@ The goal of this new technique is to represent functions as sparse distributed r
 
 These two conditions would make ACE become quite equivalent to biological intelligence. Each bit in a motor representation would provide meaning to the pattern, allowing the HTM to learn the meaning of functions and their composition. With a distributed model of function calls the HTM will be able to generate novel motor behavior, executing new code on the machine.
 
-If I could find a practical way to encode the actual machine code of entire functions, then updating ElfCodec with this capability would be incredible. Even though compiled machine code already exists in binary form, there are a few problems that need solved.
+Even though compiled machine code already exists in binary form, there are a few problems that need solved.
 
 1. The machine code of different functions are not the same dimensionality, so there needs to be a way to start with varying numbers of bits in the original, raw pattern but always end up with a bit pattern having a fixed size dimensionality.
 

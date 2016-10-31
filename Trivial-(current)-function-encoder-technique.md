@@ -1,6 +1,6 @@
 ##### Trivial (current) motor command encoding
 
-The question for the trivial encoder is: how can ACE differentiate between actual sensorimotor functions and other incidental ones?
+Because I didn't know how to encode any arbitrary function, the question for the trivial encoder is: how can ACE differentiate between actual sensorimotor functions and other incidental ones?
 
 The solution I developed uses custom ELF sections to denote sensory, motor, and sensorimotor functions. This requires special code to be compiled into the program. It also requires that the compiler supports the GNU compiler section attribute. Both requirements seem reasonable enough to me.
 

@@ -1,4 +1,4 @@
-##### Trivial (current) motor command encoding
+##### Trivial motor command encoding
 
 Because I didn't know how to encode any arbitrary function, the question for the trivial encoder is: how can ACE differentiate between actual sensorimotor functions and other incidental ones?
 

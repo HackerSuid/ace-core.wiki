@@ -31,3 +31,6 @@ As stated above in the ACE overview, the patterns for ACE motor commands are the
 The cortical learning algorithms that ACE is based upon work by forming associations between sensory and motor patterns. As sensory patterns stream into ACE's HTM, motor patterns that influenced those sensory patterns become associated causes of them. Hence, the sensory patterns for ACE come from sensory sources that give it the means to perceive the effects of its motor commands. Therefore, this is highly dependent upon the domain in which the agent operates, but the sensory patterns may originate from any accessible digital source.
 
 For implementation details about the sensorimotor codec go to [Sensorimotor codec](https://github.com/HackerSuid/ACE/wiki/Sensorimotor-codec)
+
+### What is ACE capable of?
+

@@ -22,7 +22,36 @@ At this point, the HTM is ready to start learning sequences of patterns. PushNex
 
 ###### HTM
 
-The main HTM object.
+The main class of libhtm is the Htm class. After instantiating an Htm object, it must be initialized by calling InitHtm(). Initialization requires an XML configuration file to be provided on the command line at startup. From the configuration file, libhtm builds and configures the subcomponents of an HTM. So in order to build an HTM with the libhtm API, the code is simple:
+
+    Htm *htm = new Htm();
+    htm->InitHtm(xml_config);
+
+The configuration file is used to set parameters for the HTM's sublayers and mini-columns. For example, below is a typical HTM configuration:
+
+<?xml version="1.0" encoding="utf-8"?>
+<Htm
+   target="examples/fix_nesw_subcortical_sequence"
+   allowBoosting="false"
+   WinWidth="1880"
+   WinHeight="1000"
+ 
+   <Sublayer
+       height="48"
+       width="48"
+       cellsPerCol="9"
+       sensorimotor="true"
+   >
+       <Columns
+           recFieldSz="0.02"
+           localActivity="0.02"
+           columnComplexity="0.33"
+           highTier="true"
+           activityCycleWindow="100"
+       >
+       </Columns>
+   </Sublayer>
+</Htm>
 
 ###### Sublayers
 ###### Columns

@@ -32,5 +32,5 @@ The cortical learning algorithms that ACE is based upon work by forming associat
 
 For implementation details about the sensorimotor codec go to [Sensorimotor codec](https://github.com/HackerSuid/ACE/wiki/Sensorimotor-codec)
 
-### What is ACE capable of?
+### ACE Incarnations
 

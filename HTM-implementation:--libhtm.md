@@ -53,6 +53,8 @@ The configuration file is used to set parameters for the HTM's sublayers and min
         </Sublayer>
     </Htm>
 
+After the HTM is created, libhtm then instantiates and initializes the codec. Because libhtm was developed independently from a sensory input codec, its code does not know the name or details of the codec itself. It only knows the codec is derived from the codec base class defined by libhtm, so it understands the codec interface. libhtm codecs are designed in a way that allows them to be dynamically registered with libhtm at load-time as a subclass of the Codec base class. For documentation of how that works, see the Sensorimotor codec page.
+
 ###### Sublayers
 ###### Columns
 ###### Cells

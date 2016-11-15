@@ -29,29 +29,29 @@ The main class of libhtm is the Htm class. After instantiating an Htm object, it
 
 The configuration file is used to set parameters for the HTM's sublayers and mini-columns. For example, below is a typical HTM configuration:
 
-<?xml version="1.0" encoding="utf-8"?>
-<Htm
-   target="examples/fix_nesw_subcortical_sequence"
-   allowBoosting="false"
-   WinWidth="1880"
-   WinHeight="1000"
+    <?xml version="1.0" encoding="utf-8"?>
+    <Htm
+        target="examples/fix_nesw_subcortical_sequence"
+        allowBoosting="false"
+        WinWidth="1880"
+        WinHeight="1000"
  
-   <Sublayer
-       height="48"
-       width="48"
-       cellsPerCol="9"
-       sensorimotor="true"
-   >
-       <Columns
-           recFieldSz="0.02"
-           localActivity="0.02"
-           columnComplexity="0.33"
-           highTier="true"
-           activityCycleWindow="100"
-       >
-       </Columns>
-   </Sublayer>
-</Htm>
+        <Sublayer
+            height="48"
+            width="48"
+            cellsPerCol="9"
+            sensorimotor="true"
+        >
+            <Columns
+                recFieldSz="0.02"
+                localActivity="0.02"
+                columnComplexity="0.33"
+                highTier="true"
+                activityCycleWindow="100"
+            >
+            </Columns>
+        </Sublayer>
+    </Htm>
 
 ###### Sublayers
 ###### Columns

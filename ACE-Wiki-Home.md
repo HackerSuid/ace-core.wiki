@@ -12,7 +12,7 @@ In the future, after the ELF ACE has matured, and if there is sufficient motivat
 
 ### libhtm
 
-libhtm is a shared library for GNU/Linux (or any platform that supports ELF object files) that exposes an API for building HTM applications. With this library, HTMs can theoretically be constructed and configured for any application. It takes a variety of parameters from an XML configuration file using the rapidxml XML parser. libhtm is not dependent on the specifics of ACE applications, and the shared library does not provide sensory codecs or behavioral actuators to any application linking with it, just as the cerebral cortex does not provide an organism with sensory organs or motor systems. libhtm is an independent and distinct library that can be linked into any executable, but it provides the mediation of knowledge and learning to ACE.
+libhtm is a shared library for GNU/Linux (or any platform that supports ELF object files) that exposes an API for building HTM applications. With this library, HTMs can theoretically be constructed and configured for any application. It takes a variety of parameters from an XML configuration file using the rapidxml XML parser. libhtm is not dependent on the specifics of HTM applications, and the shared library does not provide sensory codecs or behavioral actuators to any application linking with it, just as the cerebral cortex does not provide an organism with sensory organs or motor systems. libhtm is an independent and distinct library that can be linked with any executable, but it provides the mediation of knowledge and learning to ACE.
 
 For implementation details about libhtm, go to [HTM implementation: libhtm](https://github.com/HackerSuid/ACE/wiki/HTM-implementation:--libhtm)
 

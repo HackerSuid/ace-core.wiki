@@ -2,7 +2,7 @@
 
 ACE brings together my two greatest intellectual passions: machine intelligence and computer hacking. ACE stands for Auto-Cognitive ELF. It is my own C/C++ application of the theoretical model of intelligence as implemented in the biological neocortex called Hierarchical Temporal Memory (HTM). HTM is based on Jeff Hawkins' theory of intelligence and the neocortex, first described in his book _On Intelligence_.
 
-I created ACE for primarily two purposes: 1) to test my own understanding of HTM theory, and 2) to apply it in a way that I believe demonstrates the true power and flexibility of the HTM and cortical algorithms within a digital reality. ACE is composed of three main components: an implementation of HTM generically called _libhtm_ (I don't want my HTM implementation to be bound to any specific application), a Qt4-based user interface called _libqthtm_, and a sensorimotor codec (called an encoder in HTM theory nomenclature, but I prefer codec).
+I created ACE for primarily two purposes: 1) to test my own understanding of HTM theory, and 2) to apply it in a way that I believe demonstrates the true power and flexibility of the HTM and cortical algorithms within a computer system. ACE is composed of three main components: an implementation of HTM generically called _libhtm_ (I don't want my HTM implementation to be bound to any specific application), a Qt4-based user interface called _libqthtm_, and a sensorimotor codec (called an encoder in HTM theory nomenclature, but I prefer codec).
 
 What is ACE?
 

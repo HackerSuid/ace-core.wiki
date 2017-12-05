@@ -14,6 +14,8 @@ The ELF executable itself essentially represents a reptilian organism, meaning t
 
 In the future, after the ELF ACE has matured, and if there is sufficient motivation, ACE could be designed to learn the API of programs in other object formats (PE/COFF, Mach-O). If this occurs, then ACE will be redefined as the Auto-Cognitive Executable. It's also possible to extend ACE to things other than object formats. Concepts such as DWARF, REST, and SOAP could enrich ACE's interaction with cyberspace.
 
+Here is a draw.io diagram depicting ACE: https://drive.google.com/file/d/0Byi1NfkwUrZpQUI3Ymd0UGU1UTQ/view
+
 ### libhtm
 
 libhtm is a shared library for GNU/Linux (or any platform that supports ELF object files) that exposes an API for building HTM applications. With this library, HTMs can theoretically be constructed and configured for any application. It takes a variety of parameters from an XML configuration file using the rapidxml XML parser. libhtm is not dependent on the specifics of HTM applications, and the shared library does not provide sensory codecs or behavioral actuators to any application linking with it, just as the cerebral cortex does not provide an organism with sensory organs or motor systems. libhtm is an independent and distinct library that can be linked with any executable, but it provides the mediation of knowledge and learning to ACE.

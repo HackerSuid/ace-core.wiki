@@ -14,6 +14,8 @@ A program executable interacts with other programs through its function API of r
 
 #### Sensorimotor Input Signals
 
+So far in HTM theory, there are two input signals: 1) sensory input representing object features, and 2) an allocentric location signal representing the location of the feature pattern relative to the object being sensed.
+
 Just as the function API of a program reduces to raw machine code executed by a CPU, every source of input into a program reduces down to a file descriptor (fd). A fd may represent many forms of external inputs, such as a text file, a network socket, stdin, or a pipe. By associating function code with sensory patterns, ACE learns a model of the program's sensorimotor interface.
 
 The ELF executable itself essentially represents a reptilian organism, meaning that it already demonstrates the intelligence and behavior level analogous to a reptile but lacks the cortical power of mammalian brains. The executable should have predefined, "pre-wired" behavior to achieve some arbitrary goals, but this primitive agent is limited in success, efficiency, and complexity in achieving or modifying its goals. After ACE has been given adequate time to observe and experiment with the program, it will then take near-full control of the program and continue learning as it explores the virtual domain it is exposed to. The ACE intelligence algorithms become embodied within the primal program in a sort of ascension event.

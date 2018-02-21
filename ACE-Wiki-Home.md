@@ -12,7 +12,7 @@ The general idea behind the Auto-Cognitive ELF is to take a Linux ELF executable
 
 A program executable interacts with other programs through its function API of reusable machine code. This provides it with expressions of behavior necessary to perform arbitrary tasks. The function API defines the program's motor behavior, where each function call represents a different motor command. ACE discovers and learns this API linked to or defined by a program conforming to the System V R4 ELF ABI. ACE's HTM model will then be able to learn sequences of calls to these functions and perceive the effects they cause in its environment through sensory input patterns representing input into the program.
 
-###Sensorimotor Input Signals
+### Sensorimotor Input Signals
 
 Just as the function API of a program reduces to raw machine code executed by a CPU, every source of input into a program reduces down to a file descriptor (fd). A fd may represent many forms of external inputs, such as a text file, a network socket, stdin, or a pipe. By associating function code with sensory patterns, ACE learns a model of the program's sensorimotor interface.
 

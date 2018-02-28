@@ -6,7 +6,7 @@ I created ACE for primarily two purposes: 1) to test my own understanding of HTM
 
 ### What is ACE?
 
-The basic idea behind the Auto-Cognitive ELF is to take a Linux ELF executable program and learn a cortical model of its sensorimotor interface to its input/output environment.
+The basic idea behind the Auto-Cognitive ELF is to take a Linux ELF executable program and learn a cortical model of its sensorimotor interface to its input/output environment, leading to emergent intelligent behavior.
 
 #### Behavior & Motor commands
 

@@ -18,6 +18,8 @@ So far in HTM theory, there are two input signals: 1) sensory input representing
 
 Just as the function API of a program reduces to raw machine code executed by a CPU, every source of input into a program reduces down to a file. A file descriptor may represent many forms of external inputs, such as a text file, a network socket, stdin, etc. Input data from a file provides ACE with sensory patterns that correspond to a higher level object within the environment. What these objects are and how the sensory patterns are obtained is rather arbitrary. They can be virtually anything.
 
+#### Conclusion
+
 The ELF executable itself essentially represents a reptilian organism, meaning that it already demonstrates the intelligence and behavior level analogous to a reptile but lacks the cortical power of mammalian brains. The executable should have predefined, "pre-wired" behavior to achieve some arbitrary goals, but this primitive agent is limited in success, efficiency, and complexity in achieving or modifying its goals. After ACE has been given adequate time to observe and experiment with the program, it will then take near-full control of the program and continue learning as it explores the virtual domain it is exposed to. The ACE intelligence algorithms become embodied within the primal program in a sort of ascension event.
 
 In the future, after the ELF ACE has matured, and if there is sufficient motivation, ACE could be designed to learn the API of programs in other object formats (PE/COFF, Mach-O). If this occurs, then ACE will be redefined as the Auto-Cognitive Executable. It's also possible to extend ACE to things other than object formats. Concepts such as DWARF, REST, and SOAP could enrich ACE's interaction with cyberspace.

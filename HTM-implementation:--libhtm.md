@@ -1,4 +1,4 @@
-
+**this is a bit outdated currently**
 #### Data Structures and HTM Design
 
 The data structures used by libhtm correspond with the components of HTM theory: a hierarchy of cortical regions composed of individual layers. Currently, libhtm does not include cortical regions, and instead of layers, the largest functional container is called a sublayer, recognizing that cortical laminae are not uniform in architecture or function. A sublayer is composed of mini-columns containing cells that are interconnected by synapses on dendrite segments. This organization is reflected in libhtm code:

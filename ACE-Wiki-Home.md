@@ -58,3 +58,7 @@ For implementation details about the sensorimotor codec go to [Sensorimotor code
 Humans learn a model of how physical movements and ideas affect their perception of patterns and states in the world.
 
 ACE will learn a model of how machine code instructions affect its perception of patterns and states in [what?]
+
+Sensory pattern: single CPU instruction
+Location: 
+Object: Procedure of code

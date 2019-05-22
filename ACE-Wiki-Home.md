@@ -62,3 +62,5 @@ ACE will learn a model of how machine code instructions affect its perception of
 **Sensory pattern**: single CPU instruction  
 **Location**: Relative offset from current instruction pointer to the base address of the procedure  
 **Object**: Procedure of code
+
+During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP through the whole ELF. We can simply use libelf to locate all of the procedures, and then PTRACE_PEEKTEXT through every individual instruction. This wouldn't be simple though, because then we would have to compute the address of the next instruction every step.

@@ -69,3 +69,5 @@ During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP
 Thoughts about integrating HTM with Q-learning algorithm.
 
 Q-learning is a model-free reinforcement learning algorithm with the goal of learning an action-selection policy that maximizes a reward value for an agent within an environment. The algorithm begins making mostly random decisions while building a state-action table representing the policy it has learned for obtaining the maximum reward value.
+
+Evolutionary algorithms can be used to "search" for HTM-based Q-learning agents that get closest to succeeding at a particular goal.

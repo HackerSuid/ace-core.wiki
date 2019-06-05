@@ -59,7 +59,7 @@ Humans learn a model of how physical movements and ideas affect their perception
 
 ACE will learn a model of how machine code instructions affect its perception of patterns and states in a computer.
 
-Column C1
+Column C1  
 **Sensory pattern**: single CPU instruction  
 **Location**: Relative offset from current instruction pointer to the base address of the procedure  
 **Object**: Procedure of code

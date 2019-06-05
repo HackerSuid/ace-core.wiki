@@ -59,9 +59,17 @@ Humans learn a model of how physical movements and ideas affect their perception
 
 ACE will learn a model of how machine code instructions affect its perception of patterns and states in a computer.
 
+Column C1
 **Sensory pattern**: single CPU instruction  
 **Location**: Relative offset from current instruction pointer to the base address of the procedure  
 **Object**: Procedure of code
+
+Column C2
+**Sensory pattern**: something external to the agent
+**Location**: location of feature relative to object
+**Object**: not sure yet
+
+1. Can these 2 columns vote together on a representation? I think yes, the code procedure is useful context for what external objects are being inferred.
 
 During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP through the whole ELF. We can simply use libelf to locate all of the procedures, and then PTRACE_PEEKTEXT through every individual instruction. This wouldn't be simple though, because then we would have to compute the address of the next instruction every step.
 

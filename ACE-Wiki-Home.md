@@ -64,10 +64,10 @@ Column C1
 **Location**: Relative offset from current instruction pointer to the base address of the procedure  
 **Object**: Procedure of code
 
-Column C2
-**Sensory pattern**: something external to the agent
-**Location**: location of feature relative to object
-**Object**: not sure yet
+Column C2. 
+**Sensory pattern**: something external to the agent  
+**Location**: location of feature relative to object  
+**Object**: not sure yet  
 
 1. Can these 2 columns vote together on a representation? I think yes, the code procedure is useful context for what external objects are being inferred.
 

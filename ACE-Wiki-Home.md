@@ -73,7 +73,7 @@ Column C2
 
 During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP through the whole ELF. We can simply use libelf to locate all of the procedures, and then PTRACE_PEEKTEXT through every individual instruction. This wouldn't be simple though, because then we would have to compute the address of the next instruction every step.
 
-## Q-Learning with HTM
+## Reinforcement Learning with HTM
 Thoughts about integrating HTM with Q-learning algorithm.
 
 ### Overview ###
@@ -82,4 +82,9 @@ Thoughts about integrating HTM with Q-learning algorithm.
 3. Some RL algorithms assume the state transition function is known (model-based), while others do not (model-free).  
 4. Q-learning is one such model-free RL algorithm. The algorithm begins making decisions from a randomly initialized Q-table and updates the Q values over time while building a state-action table representing the policy it has learned for obtaining the maximum reward value.
 
-Evolutionary algorithms can be used to "search" for HTM-based Q-learning agents that get closest to succeeding at a particular goal.
+(Evolutionary algorithms could also be used to "search" for HTM-based agents that get closest to succeeding at a particular goal.)  
+
+Define the environment  
+States:  
+Actions:  
+Rewards:  

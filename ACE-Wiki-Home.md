@@ -76,6 +76,10 @@ During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP
 ## Q-Learning with HTM
 Thoughts about integrating HTM with Q-learning algorithm.
 
-Q-learning is a model-free reinforcement learning algorithm with the goal of learning an action-selection policy that maximizes a reward value for an agent within an environment. The algorithm begins making mostly random decisions while building a state-action table representing the policy it has learned for obtaining the maximum reward value.
+### Overview ###
+1. The general idea behind reinforcement learning algorithms is to start with an environment composed of a set of states and a set of possible actions. Each action is associated with a reward value, given the current state. The goal is to learn which actions lead to maximum reward through a process of exploration and exploitation.  
+2. The definition of RL is literally to solve a Markov decision process by figuring out the optimal policy that maximizes reward by transitioning between states. A state transition function might be known for the MDP environment, which will give the probability of moving to the next state given the current state and chosen action.  
+3. Some RL algorithms assume the state transition function is known, while others do not.  
+Q-learning is a model-free reinforcement learning algorithm with the goal of learning an action-selection policy that maximizes a reward value for an agent within an environment. The algorithm begins making decisions from a randomly initialized Q-table and updates the Q values over time while building a state-action table representing the policy it has learned for obtaining the maximum reward value.
 
 Evolutionary algorithms can be used to "search" for HTM-based Q-learning agents that get closest to succeeding at a particular goal.

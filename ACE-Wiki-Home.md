@@ -84,7 +84,7 @@ Thoughts about integrating HTM with Q-learning algorithm.
 
 (Evolutionary algorithms could also be used to "search" for HTM-based agents that get closest to succeeding at a particular goal.)  
 
-###Problem Definition###
+### Problem Definition ###
 
 I need a Markov decision process to define the ACE environment.
 

@@ -1,5 +1,3 @@
-# Overview
-
 ## Reinforcement Learning with HTM
 Thoughts about integrating HTM with Q-learning algorithm.
 

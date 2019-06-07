@@ -11,7 +11,7 @@ Thoughts about integrating HTM with Q-learning algorithm.
 
 ### Problem Definition ###
 
-Ultimate goal: use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM I stead of environment? Or some sort of combination?
+Ultimate goal: use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM instead of environment? Or some sort of combination?
 
 I need a Markov decision process to define the ACE environment.
 

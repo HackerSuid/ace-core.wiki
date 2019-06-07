@@ -21,6 +21,10 @@ States: part(s) of the environment that the actions might alter or influence, i.
 Actions: set of functions in an executable.  
 Rewards: the value of the state after an action. Will depend on the intermediate and terminal goal state(s).  
 
+Easy: small set of functions that manipulate a memory area, which can solve basic arithmetic with a single numeric value within a range as the terminal goal answer (e.g. solution that produces X in range 0-100).  
+Moderate: small set of fcns that can solve basic arithmetic with a single terminal goal, but with one or more intermediate goals (e.g. solutions that produces X in range 0-100, then Y in range 200-300, then Z in range 400-500).  
+Harder: something not mathematical?
+
 ## HTM implementation
 
 Column C1  

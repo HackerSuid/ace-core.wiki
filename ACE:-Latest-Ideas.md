@@ -17,7 +17,8 @@ Let's start with something a bit easier and see if it works first: Q-learning al
 
 Markov decision process definition:
 
-States: part(s) of the environment that the actions might alter or influence, i.e. memory location, system resource, network resource, etc.   
+Environment: a set of objects composed of feature patterns
+States: feature patterns of one of the objects with the environment, which the actions might alter, influence, or move between i.e. memory locations, system resource, network resource, etc.   
 Actions: set of functions in an executable.  
 Rewards: the value of the state after an action. Will depend on the intermediate and terminal goal state(s).  
 

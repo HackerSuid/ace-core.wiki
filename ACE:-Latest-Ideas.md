@@ -30,7 +30,7 @@ Harder: something not mathematical?
 Column C1  
 **Sensory pattern**: single CPU instruction  
 **Location**: Relative offset from current instruction pointer to the base address of the procedure  
-**Object**: Procedure of code
+**Object**: Procedure of code, the object representation is essentially a function pointer that can be dereferenced to call that code
 
 Column C2  
 **Sensory pattern**: something external to the agent  

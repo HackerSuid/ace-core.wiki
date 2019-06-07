@@ -86,6 +86,8 @@ Thoughts about integrating HTM with Q-learning algorithm.
 
 ### Problem Definition ###
 
+Ultimate goal: use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals.
+
 I need a Markov decision process to define the ACE environment.
 
 States:  

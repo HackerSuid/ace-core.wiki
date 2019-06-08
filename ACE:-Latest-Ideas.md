@@ -11,16 +11,18 @@ Thoughts about integrating HTM with Q-learning algorithm.
 
 ### Problem Definition ###
 
-Ultimate goal: use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM instead of environment? Or some sort of combination?
+Potential goal?: use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM instead of environment? Or some sort of combination?
 
-Let's start with something a bit easier and see if it works first: Q-learning algorithm that uses a set of functions in an executable to solve arbitrary problems.
+Let's start with something a bit easier and see if it works first: Q-learning algorithm that uses a set of functions in an executable to explore an environment of objects. Each object provides a certain reward metric.
 
-Markov decision process definition:
+#### Markov decision process definition
 
 Environment: a set of objects composed of feature patterns  
 States: an individual state is a feature pattern of one of the objects within the environment, which the actions might alter, influence, or move between i.e. memory locations, system resource, network resource, etc.   
 Actions: set of functions in an executable.  
 Rewards: the value of the state after an action. Will depend on the intermediate and terminal goal state(s).  
+
+#### A Few Other Ideas
 
 Easy: small set of functions that manipulate a memory area, which can solve basic arithmetic with a single numeric value within a range as the terminal goal answer (e.g. solution that produces X in range 0-100).  
 Moderate: small set of fcns that can solve basic arithmetic with a single terminal goal, but with one or more intermediate goals (e.g. solutions that produces X in range 0-100, then Y in range 200-300, then Z in range 400-500).  
@@ -34,9 +36,9 @@ Column C1
 **Object**: Procedure of code, the object representation is essentially a function pointer that can be dereferenced to call that code
 
 Column C2  
-**Sensory pattern**: something external to the agent  
+**Sensory pattern**: object feature pattern (same as the RL state)  
 **Location**: location of feature relative to object  
-**Object**: not sure yet  
+**Object**: not sure yet, could just be a set of random patterns, or could be something with actual meaning  
 
 1. Can these 2 columns vote together on a representation? I think yes, the code procedure is useful context for what external objects are being inferred.
 

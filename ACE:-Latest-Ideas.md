@@ -47,10 +47,10 @@ During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP
 ## RL+HTM Algorithm
 Q table format:
 ```
-   A1
-   ___
-S1|Q1|
-   ---
+    A1
+   ------
+S1 | Q1 |
+   ------
 ```
 
 ```

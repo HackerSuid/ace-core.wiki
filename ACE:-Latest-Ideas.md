@@ -46,6 +46,7 @@ During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP
 
 ## RL+HTM Algorithm
 
+```
 q_table = init_qtable_random()
 EPISODES = X
 DONE = False
@@ -54,3 +55,4 @@ for i from 0 to EPISODES
   while not DONE
     feature, reward = get_next_state(action)
     action = q_table[feature]
+```

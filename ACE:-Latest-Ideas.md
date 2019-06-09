@@ -45,6 +45,12 @@ Column C2
 During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP through the whole ELF. We can simply use libelf to locate all of the procedures, and then PTRACE_PEEKTEXT through every individual instruction. This wouldn't be simple though, because then we would have to compute the address of the next instruction every step.
 
 ## RL+HTM Algorithm
+Q table format:
+```
+ ___
+|
+___
+```
 
 ```
 LR, DISCOUNT, EPISODES, DONE = 0.1, 0.95, X, False

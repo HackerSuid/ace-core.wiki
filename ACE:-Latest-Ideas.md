@@ -47,9 +47,7 @@ During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP
 ## RL+HTM Algorithm
 
 ```
-LR, DISCOUNT = 0.1, 0.95
-EPISODES = X
-DONE = False
+LR, DISCOUNT, EPISODES, DONE = 0.1, 0.95, X, False
 q_table = init_qtable_random()
 curr_feature = get_next_state(None) // current/initial state
 for i from 0 to EPISODES-1

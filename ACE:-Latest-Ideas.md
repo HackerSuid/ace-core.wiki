@@ -43,3 +43,10 @@ Column C2
 1. Can these 2 columns vote together on a representation? I think yes, the code procedure is useful context for what external objects are being inferred.
 
 During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP through the whole ELF. We can simply use libelf to locate all of the procedures, and then PTRACE_PEEKTEXT through every individual instruction. This wouldn't be simple though, because then we would have to compute the address of the next instruction every step.
+
+## RL+HTM Algorithm
+
+q_table = init_qtable_random()
+state = get_state()
+action = q_table[state]
+2. It chooses random action with highest Q-value, and gets the next state.

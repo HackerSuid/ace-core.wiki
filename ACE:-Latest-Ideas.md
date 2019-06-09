@@ -1,7 +1,7 @@
 ## Reinforcement Learning with HTM
 Thoughts about integrating HTM with Q-learning algorithm.
 
-### RL and Q-learning Ovetview
+### RL and Q-learning Overview
 1. The general idea behind reinforcement learning algorithms is to start with an environment composed of a set of states and a set of possible actions. Each action is associated with a reward value, given the current state. The goal is to learn which actions lead to maximum reward through a process of exploration and exploitation.  
 2. The definition of RL is literally to solve a Markov decision process by figuring out the optimal policy that maximizes reward by transitioning between stochastic states. A state transition function might be known for the MDP environment, which will give the probability of moving to the next state given the current state and chosen action.  
 3. Some RL algorithms assume the state transition function is known (model-based), while others do not (model-free).  
@@ -53,6 +53,7 @@ S1 | Q | Q | Q | ...
    +---+---+---+----
 S2 | Q | Q | Q | ...
    +---+---+---+----
+S3 |...|...
 ```
 
 ```

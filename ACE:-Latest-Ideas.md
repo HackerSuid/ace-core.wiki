@@ -18,9 +18,12 @@ Let's start with something a bit easier and see if it works first: Q-learning al
 #### Markov decision process definition
 
 Environment: a set of objects composed of feature patterns  
-States: an individual state is a feature pattern of one of the objects within the environment, which the actions might alter, influence, or move between i.e. memory locations, system resource, network resource, etc.   
+States: an individual state is a feature pattern of one of the objects within the environment, which the actions might alter, influence, or move between   
 Actions: set of functions in an executable.  
 Rewards: the value of the state after an action. Will depend on the intermediate and terminal goal state(s).  
+
+Environment: running processes  
+States:  
 
 ## HTM implementation
 

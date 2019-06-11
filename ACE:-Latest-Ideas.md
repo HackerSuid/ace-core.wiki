@@ -16,6 +16,8 @@ Use RL algorithm to reward the compiler for generating programs that meet specif
 Q-learning algorithm that uses a set of functions in an executable to explore an environment of objects. Each object provides a certain reward metric.
 
 Network/System defense?
+  - multiple columns perceiving different parts of the system/network simultaneously
+  - distributed intra-node and inter-node representation sharing via etcd cluster
 
 #### Markov decision process definition
 

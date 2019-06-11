@@ -9,11 +9,13 @@ Thoughts about integrating HTM with Q-learning algorithm.
 
 (Evolutionary algorithms could also be used to "search" for HTM-based agents that get closest to succeeding at a particular goal.)  
 
-### Problem Definition ###
+### Problem Definitions ###
 
-Potential goal?: use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM instead of environment? Or some sort of combination?
+Use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM instead of environment? Or some sort of combination?
 
-Let's start with something a bit easier and see if it works first: Q-learning algorithm that uses a set of functions in an executable to explore an environment of objects. Each object provides a certain reward metric.
+Q-learning algorithm that uses a set of functions in an executable to explore an environment of objects. Each object provides a certain reward metric.
+
+Network/System defense?
 
 #### Markov decision process definition
 

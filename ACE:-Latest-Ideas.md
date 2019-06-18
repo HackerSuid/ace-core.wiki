@@ -1,5 +1,5 @@
 ## Reinforcement Learning with HTM
-Thoughts about integrating HTM with Q-learning algorithm.
+Thoughts about integrating HTM with deep reinforcement learning.
 
 ### RL and Q-learning Overview
 1. The general idea behind reinforcement learning algorithms is to start with an environment composed of a set of states and a set of possible actions. Each action is associated with a reward value, given the current state. The goal is to learn which actions lead to maximum reward through a process of exploration and exploitation.  

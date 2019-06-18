@@ -13,7 +13,7 @@ Thoughts about integrating HTM with deep reinforcement learning.
 
 Use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM instead of environment? Or some sort of combination?
 
-Q-learning algorithm that uses a set of functions in an executable to explore an environment of objects. Each object provides a certain reward metric.
+RL algorithm that uses a set of functions from a systems program to explore an environment of system objects. Each object provides a certain reward metric.
 
 Network/System defense?
   - multiple columns perceiving different parts of the system/network simultaneously

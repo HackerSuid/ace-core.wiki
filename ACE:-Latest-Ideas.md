@@ -17,6 +17,7 @@ RL algorithm that uses a set of functions from a systems program to explore an e
 
 Linux kernel module to sense global userspace actions
   - system calls
+    - fork, exec (from init at boot)
     - open, read, recv, send, write
     - connect, accept, listen
     - brk/sbrk, mmap

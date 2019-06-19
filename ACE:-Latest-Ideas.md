@@ -15,6 +15,8 @@ Use RL algorithm to reward the compiler for generating programs that meet specif
 
 RL algorithm that uses a set of functions from a systems program to explore an environment of system objects. Each object provides a certain reward metric.
 
+Linux kernel module or virtualization module to sense entire system address space?
+
 Network/System defense?
   - multiple columns perceiving different parts of the system/network simultaneously
   - distributed intra-node and inter-node representation sharing via etcd cluster

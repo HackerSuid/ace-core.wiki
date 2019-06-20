@@ -22,6 +22,7 @@ Linux kernel module to sense global userspace actions
     - connect, accept, listen
     - brk/sbrk, mmap
     - chmod, chown
+  - netlink userspace communication interface
 
 Network/System defense?
   - multiple columns perceiving different parts of the system/network simultaneously

@@ -1,14 +1,6 @@
 ## Reinforcement Learning with HTM
 Thoughts about integrating HTM with deep reinforcement learning.
 
-### RL and Q-learning Overview
-1. The general idea behind reinforcement learning algorithms is to start with an environment composed of a set of states and a set of possible actions. Each action is associated with a reward value, given the current state. The goal is to learn which actions lead to maximum reward through a process of exploration and exploitation.  
-2. The definition of RL is literally to solve a Markov decision process by figuring out the optimal policy that maximizes reward by transitioning between stochastic states. A state transition function might be known for the MDP environment, which will give the probability of moving to the next state given the current state and chosen action.  
-3. Some RL algorithms assume the state transition function is known (model-based), while others do not (model-free).  
-4. Q-learning is one such model-free RL algorithm. The algorithm begins making decisions from a randomly initialized Q-table and updates the Q values over time while building a state-action table representing the policy it has learned for obtaining the maximum reward value.
-
-(Evolutionary algorithms could also be used to "search" for HTM-based agents that get closest to succeeding at a particular goal.)  
-
 ### Problem Definitions ###
 
 Use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM instead of environment? Or some sort of combination?
@@ -81,3 +73,11 @@ for i from 0 to EPISODES-1
       q_table[current_feature, action] = new_q
     curr_feature = next_feature
 ```
+
+### RL and Q-learning Overview
+1. The general idea behind reinforcement learning algorithms is to start with an environment composed of a set of states and a set of possible actions. Each action is associated with a reward value, given the current state. The goal is to learn which actions lead to maximum reward through a process of exploration and exploitation.  
+2. The definition of RL is literally to solve a Markov decision process by figuring out the optimal policy that maximizes reward by transitioning between stochastic states. A state transition function might be known for the MDP environment, which will give the probability of moving to the next state given the current state and chosen action.  
+3. Some RL algorithms assume the state transition function is known (model-based), while others do not (model-free).  
+4. Q-learning is one such model-free RL algorithm. The algorithm begins making decisions from a randomly initialized Q-table and updates the Q values over time while building a state-action table representing the policy it has learned for obtaining the maximum reward value.
+
+(Evolutionary algorithms could also be used to "search" for HTM-based agents that get closest to succeeding at a particular goal.)  

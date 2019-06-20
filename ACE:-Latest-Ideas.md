@@ -1,7 +1,13 @@
 ## Reinforcement Learning with HTM
 Thoughts about integrating HTM with deep reinforcement learning.
 
-### Problem Definitions ###
+### Problem Definitions
+
+#### High Level Description
+
+Actions and behavior shall be controlled by a reinforcement learning (RL) algorithm. The environment of the RL algorithm shall be learned and modelled by an HTM. The RL algorithm shall generate actions consistent with reality as modelled by the HTM.
+
+#### Lower Level Details
 
 Use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM instead of environment? Or some sort of combination?
 

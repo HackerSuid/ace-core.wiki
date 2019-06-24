@@ -6,7 +6,10 @@
 
 ##### Algorithm
 
-Actions and behavior shall be controlled by a reinforcement learning (RL) algorithm. The environmental dynamics of the RL algorithm shall be learned and modelled by an HTM. The RL algorithm shall generate actions consistent with reality as modelled by the HTM.
+1. Actions and behavior of the agent shall be controlled by a reinforcement learning (RL) algorithm.
+2. Dynamics of the learned environment shall be modeled by a Hierarchical Temporal Memory (HTM) algorithm.
+3. The RL algorithm shall generate actions consistent with reality as modeled by the HTM.
+4. End result shall be a deep RL network using HTM to generalize the state-action transitions for novel states.
 
 ##### Problem
 

@@ -14,8 +14,8 @@ I have not yet come up with an interesting problem or environment to apply these
   - Functions defined by ELF executable as the action set
   - Linux system/network security, preferably offensive but defensive is probably easier
   - Linux kernel module for low-level access to operating system API
-  - Netlink interface communication
-  - Distributed inter-process communication via Redis or Etcd
+  - Netlink interface for communication with userspace
+  - Distributed inter-process communication in userspace via Redis or Etcd
 
 #### Lower Level Details
 

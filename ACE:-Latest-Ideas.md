@@ -18,7 +18,7 @@ I have not yet come up with an interesting problem or environment to apply these
   - Netlink interface for communication with userspace
   - Distributed inter-process communication in userspace via Redis or Etcd
 
-#### Lower Level Details
+### Lower Level Details
 
 Use RL algorithm to reward the compiler for generating programs that meet specified goals. During the RL, the HTM will learn a model of that process. This will give the agent an understanding of how programs can be built to achieve those goals. At that point, the MDP states can be retrieved directly from the HTM instead of environment? Or some sort of combination?
 

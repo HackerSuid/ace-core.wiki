@@ -1,11 +1,20 @@
-## Reinforcement Learning with HTM
-Thoughts about integrating HTM with deep reinforcement learning.
+## Deep Reinforcement Learning with HTM
 
 ### Problem Definitions
 
 #### High Level Description
 
+##### Algorithm
+
 Actions and behavior shall be controlled by a reinforcement learning (RL) algorithm. The environment of the RL algorithm shall be learned and modelled by an HTM. The RL algorithm shall generate actions consistent with reality as modelled by the HTM.
+
+##### Problem
+
+I have not yet come up with an interesting problem or environment to apply these algorithms to yet. I would like it to involve some of the following concepts:  
+  - Linux system/network security, preferably offensive but defensive is probably easier
+  - Linux kernel module development
+  - Netlink interface communication
+  - Distributed inter-process communication via Redis or Etcd
 
 #### Lower Level Details
 

@@ -1,17 +1,15 @@
 ## Deep Reinforcement Learning with HTM
 
-### Problem Definitions
+### High Level Description
 
-#### High Level Description
-
-##### Algorithm
+#### Algorithm
 
 1. Actions and behavior of the agent shall be controlled by a reinforcement learning (RL) algorithm.
 2. Dynamics of the learned environment shall be modeled by a Hierarchical Temporal Memory (HTM) algorithm.
 3. The RL algorithm shall generate actions consistent with reality as modeled by the HTM.
 4. End result shall be a deep RL network using HTM to generalize the state-action transitions for novel states.
 
-##### Problem
+#### Problem
 
 I have not yet come up with an interesting problem or environment to apply these algorithms to yet. I would like it to involve some of the following concepts:  
   - Functions defined by ELF executable as the action set
@@ -49,7 +47,7 @@ Rewards: the value of the state after an action. Will depend on the intermediate
 Environment: running processes  
 States:  
 
-## HTM implementation
+### HTM implementation
 
 Column C1  
 **Sensory pattern**: single CPU instruction  
@@ -65,7 +63,7 @@ Column C2
 
 During the learning phase, we theoretically don't even need to PTRACE_SINGLESTEP through the whole ELF. We can simply use libelf to locate all of the procedures, and then PTRACE_PEEKTEXT through every individual instruction. This wouldn't be simple though, because then we would have to compute the address of the next instruction every step.
 
-## RL+HTM Algorithm
+### RL+HTM Algorithm
 Q table format:
 ```
     A1    A2   A3

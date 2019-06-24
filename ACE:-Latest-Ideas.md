@@ -13,7 +13,7 @@ Actions and behavior shall be controlled by a reinforcement learning (RL) algori
 I have not yet come up with an interesting problem or environment to apply these algorithms to yet. I would like it to involve some of the following concepts:  
   - Functions defined by ELF executable as the action set
   - Linux system/network security, preferably offensive but defensive is probably easier
-  - Linux kernel module development
+  - Linux kernel module for low-level access to operating system API
   - Netlink interface communication
   - Distributed inter-process communication via Redis or Etcd
 

@@ -6,7 +6,7 @@
 
 ##### Algorithm
 
-Actions and behavior shall be controlled by a reinforcement learning (RL) algorithm. The environment of the RL algorithm shall be learned and modelled by an HTM. The RL algorithm shall generate actions consistent with reality as modelled by the HTM.
+Actions and behavior shall be controlled by a reinforcement learning (RL) algorithm. The environmental dynamics of the RL algorithm shall be learned and modelled by an HTM. The RL algorithm shall generate actions consistent with reality as modelled by the HTM.
 
 ##### Problem
 

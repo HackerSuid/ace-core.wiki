@@ -9,7 +9,10 @@
 3. The RL algorithm shall generate actions consistent with reality as modeled by the HTM.
 4. End result shall be a deep RL network using HTM to generalize the state-action transitions for novel states.
 
-#### Problem
+#### Application
+
+One interesting application would be to attach ACE to an IPS and have it learn an HTM model of network and system security.
+  - "network security surface" input provided from IPS's own input streams
 
 I have not yet come up with an interesting problem or environment to apply these algorithms to yet. I would like it to involve some of the following concepts:  
   - Functions defined by ELF executable as the action set
@@ -17,7 +20,6 @@ I have not yet come up with an interesting problem or environment to apply these
   - Linux kernel module for low-level access to operating system API
   - Netlink interface for communication with userspace
   - Distributed inter-process communication in userspace via Redis or Etcd
-  - Intrusion Detection/Prevention Systems
 
 ### Lower Level Details
 

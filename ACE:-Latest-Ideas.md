@@ -17,6 +17,7 @@ I have not yet come up with an interesting problem or environment to apply these
   - Linux kernel module for low-level access to operating system API
   - Netlink interface for communication with userspace
   - Distributed inter-process communication in userspace via Redis or Etcd
+  - Intrusion Detection/Prevention Systems
 
 ### Lower Level Details
 
@@ -36,6 +37,7 @@ Linux kernel module to sense global userspace actions
 Network/System defense?
   - multiple columns perceiving different parts of the system/network simultaneously
   - distributed intra-node and inter-node representation sharing via etcd cluster
+  - build model of IDS/IPS
 
 #### Markov decision process definition
 

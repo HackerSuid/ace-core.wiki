@@ -12,7 +12,9 @@
 #### Application
 
 One interesting application would be to attach ACE to an IPS and have it learn an HTM model of network and system security.
-  - "network security surface" input provided from IPS's own input streams
+  - "network security surface" input provided from IPS's own input streams.
+  - object representation starts at "No threat" pattern. IPS alerts/events trigger new object representation, or one previously learned is inferred.
+  - feature location encoding?
 
 I have not yet come up with an interesting problem or environment to apply these algorithms to yet. I would like it to involve some of the following concepts:  
   - Functions defined by ELF executable as the action set

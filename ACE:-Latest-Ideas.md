@@ -20,6 +20,7 @@ Snort
   - NIDS mode (not sniffer or logger modes)
   - default pcap DAQ I guess?
   - inline operation mode (IPS mode)
+  - 
 
 I have not yet committed to a particular problem or environment to apply these algorithms to yet. I would like it to involve some of the following concepts:  
   - Functions defined by ELF executable as the action set

@@ -11,7 +11,7 @@
 
 #### Application
 
-One interesting application would be to attach ACE to an IPS like Snort and have it learn an HTM model of network security using Snort's packet stream and rule actions as sensorimotor input. ACE's object representations would actually represent the Snort rules themselves, in standard SDR form (a match-any rule would always be a default object). ACE would then be able to make more general predictions and inferences than the rigid rules configured by a human for the IPS.
+One interesting application would be to attach ACE to an IPS like Snort and have it learn an HTM model of network security using Snort's packet stream and rules as sensorimotor input. ACE's object representations would actually represent the Snort rules & preprocessors themselves, in standard SDR form (a match-any rule would always be a default object). ACE would then be able to make more general predictions and inferences than the rigid rules configured by a human for the IPS.
 
 This application should be extended by deploying the ACE IPS onto physically separate hosts. The ACE IPS will be integrated into an Etcd cluster within the network, and they will distribute their object perceptions there.
   - "network security surface" input provided from IPS's own input streams.

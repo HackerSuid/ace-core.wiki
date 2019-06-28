@@ -15,7 +15,6 @@ One interesting application would be to attach ACE to an IPS like Snort and have
 
 This application should be extended by deploying the ACE IPS onto physically separate hosts. The ACE IPS will be integrated into an Etcd cluster within the network, and they will distribute their object perceptions there.
   - "network security surface" input provided from IPS's own input streams.
-  - object representation starts at "No threat" pattern. IPS alerts/events trigger new object representation, or one previously learned is inferred.
   - feature location encoding?
 
 Snort

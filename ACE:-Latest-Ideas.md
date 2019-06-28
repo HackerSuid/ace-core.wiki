@@ -11,7 +11,7 @@
 
 #### Application
 
-One interesting application would be to attach ACE to an IPS and have it learn an HTM model of network and system security.
+One interesting application would be to attach ACE to an IPS like Snort and have it learn an HTM model of network security using Snort's packet stream and rule actions as sensorimotor input. ACE's object representations would actually represent the Snort rules themselves, in standard SDR form. ACE would then be able to make more general predictions and inferences than the rigid rules configured by a human for the IPS.
   - "network security surface" input provided from IPS's own input streams.
   - object representation starts at "No threat" pattern. IPS alerts/events trigger new object representation, or one previously learned is inferred.
   - feature location encoding?
@@ -22,12 +22,12 @@ Snort
   - inline operation mode (IPS mode)
   - 
 
-I have not yet committed to a particular problem or environment to apply these algorithms to yet. I would like it to involve some of the following concepts:  
+I am interested in incorporating the following concepts:  
   - Functions defined by ELF executable as the action set
   - Linux system/network security, preferably offensive but defensive is probably easier
   - Linux kernel module for low-level access to operating system API
   - Netlink interface for communication with userspace
-  - Distributed inter-process communication in userspace via Redis or Etcd
+  - Distributed inter-node communication in userspace via Redis or Etcd
 
 ### Lower Level Details
 
